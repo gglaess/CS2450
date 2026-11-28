@@ -1,0 +1,56 @@
+/* temp borders for troubbleshooting grid layout */
+/* general layout for all profiles */
+.Profile{
+    display: grid;
+    grid-template-columns: 40vw 40vw;
+    grid-template-rows: 30vh 70vh;
+    padding: 10px;
+    margin: 10px;
+    border-style: solid;
+    border-color: blue;
+    justify-content: center;
+}
+
+
+.Profile .tL img{
+    display: flex;
+    max-width: 30vh;
+    max-height: 30vh;
+    border-style: solid;
+    justify-content: center;
+}
+
+.tL{
+    display: flex;
+    justify-content: center;
+    border-style: solid;
+}
+
+.tR{
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    grid-template-rows: 50% 20% 5%;
+    justify-items: center;
+    align-items: center;
+}
+
+#username{
+    grid-column: 1/5;
+    border-style: solid;
+    font-size: 30px;
+}
+#friendCount{
+    grid-column: 1/3;
+    border-style: solid;
+    font-size: 20px;
+}
+#followerCount{
+    grid-column: 3/5;
+    border-style: solid;
+    font-size: 20px;
+}
+
+
+.lowerBox{
+    border-style: solid;
+}

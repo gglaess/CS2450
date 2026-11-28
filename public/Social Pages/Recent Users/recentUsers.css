@@ -18,14 +18,7 @@
     display: table-cell;
     float: left;
 }
-/* https://stackoverflow.com/questions/19458993/left-align-text-and-right-align-image-in-css */
-.moreArrow{
-    max-width: 50px;
-    max-height: 50px;
-    float: right;
-}
-
-
+/* Credit to: https://stackoverflow.com/questions/19458993/left-align-text-and-right-align-image-in-css */
 
 .view-profile-btn {
     background-color: #75cddb;
@@ -38,6 +31,7 @@
     font-size: 16px;
     margin: 4px 2px;
     cursor: pointer;
+    float: right;
 }
 
 .report-user-btn {
@@ -51,6 +45,7 @@
     font-size: 16px;
     margin: 4px 2px;
     cursor: pointer;
+    float: right;
 }
 .report-user-btn:hover {
     background: rgba(255,107,107,0.12);

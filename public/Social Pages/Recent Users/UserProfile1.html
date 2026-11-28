@@ -4,13 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="UserProfile1.css">
+    <link href="..\..\main-style.css" rel="stylesheet" >
+    <link rel="stylesheet" href="UserProfiles.css">
 </head>
 <body>
+    <header>
+        <a href="recentUsers.html">
+            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
+        </a>
+    </header>
+    <section class="Profile">
 
-    <div class="profile-corner">
-        <img src="..\icons\defaultPerson.png">
-        <span class="name">RogueTurnip12</span>
-    </div>
+        <div class="tL">
+            <img src="..\icons\defaultPerson.png">
+        </div>
+
+        <div class="tR">
+            <p id="username">RogueTurnip12</p>
+            <p id="friendCount">Friends</p>
+            <p id="followerCount">Followers</p>
+            <p id="friendCount">10</p>
+            <p id="followerCount">100</p>
+
+            <!-- TODO: report,mute,block drop down menu buttons thing here -->
+        </div>
+
+        <div class="lowerBox">
+            <p>Favorite Games</p>
+        </div>
+    
+        <div class="lowerBox">
+            <p>Recent Games</p>
+        </div>
+
+    </section>
+
 </body>
 </html>
