@@ -9,9 +9,6 @@ a{
     gap: 5px;
 }
 
-footer{
-    max-width: fit-content;
-}
 button{
     width: 250px;
     border-style: solid;
