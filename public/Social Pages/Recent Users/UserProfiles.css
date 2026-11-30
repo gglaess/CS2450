@@ -1,0 +1,160 @@
+/* temp borders for troubbleshooting grid layout */
+/* general layout for all profiles */
+.Profile{
+    display: grid;
+    grid-template-columns: 40vw 40vw;
+    grid-template-rows: 30vh 5vh 65vh;
+    padding: 10px;
+    margin: 10px;
+    /* border-style: solid;
+    border-color: blue; */
+    justify-content: center;
+}
+
+
+.Profile .tL img{
+    display: flex;
+    max-width: 30vh;
+    max-height: 30vh;
+    border-style: solid;
+    justify-content: center;
+}
+
+.tL{
+    display: flex;
+    justify-content: center;
+    /* border-style: solid; */
+}
+
+.tR{
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    grid-template-rows: 30% 20% 10% 40%;
+    justify-items: center;
+    align-items: center;
+}
+
+#username{
+    grid-column: 1/5;
+    /* border-style: solid; */
+    font-size: 30px;
+}
+.friendCount{
+    grid-column: 1/3;
+    /* border-style: solid; */
+    font-size: 20px;
+}
+.followerCount{
+    grid-column: 3/5;
+    /* border-style: solid; */
+    font-size: 20px;
+}
+
+#moreArrow{
+    transform: rotate(90deg);
+    max-width: 10px;
+}
+/* Credit: https://www.w3schools.com/howto/howto_js_dropdown.asp */
+.dropbtn {
+    border-style: solid;
+    padding: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.moreButton {
+    grid-column: 2/4;
+    position: relative;
+    display: inline-block;
+}
+.moreContent {
+    display: none;
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+.moreContent a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+
+
+.popup { /* credit to Google Gemini for "how to make a popup that doesnt move everything else"  */
+    position: fixed; /* Removes from document flow, relative to screen */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the element */
+    z-index: 1000; /* Ensures it sits on top of other content */
+    
+    /* Basic styling */
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-style: solid;
+    display: none;
+}/* gemini end */
+#reportOptions{
+    width: 200px;
+}
+#reportBox{
+    box-sizing: border-box;
+    width: 200px;
+    height: 50px;
+    text-align: left;
+    vertical-align: top;
+    resize: none;
+    padding: 5px;
+}
+#reportCancel{
+    float: left;
+}
+#reportConfirm{
+    float: right;
+}
+#reportFeedback{
+    text-align: center;
+}
+
+#blurBackground { /* chatgpt for how to blur*/
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 999;
+}
+
+#blurBackground.show {
+    display: block;
+}
+/* gpt end */
+
+.lowerBox{
+    /* border-style: solid; */
+    grid-row: 3/4;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 10% 90%;
+    padding: 15px;
+}
+.lowerBox h2{
+    grid-column: 1/4;
+}
+.gameImg{
+    border-style: solid;
+    align-content: center;
+    margin: 5px;
+}
+
+/* toggle for showing/hiding; placed low for priority */
+.show {display:block;}
