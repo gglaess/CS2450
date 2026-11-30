@@ -22,10 +22,10 @@
 
         <div class="tR">
             <p id="username">RogueTurnip12</p>
-            <p id="friendCount">Friends</p>
-            <p id="followerCount">Followers</p>
-            <p id="friendCount">10</p>
-            <p id="followerCount">100</p>
+            <p class="friendCount">Friends</p>
+            <p class="followerCount">Followers</p>
+            <p class="friendCount">10</p>
+            <p class="followerCount" id="followNumb">100</p>
 
             <!-- credit to https://www.w3schools.com/howto/howto_js_dropdown.asp -->
             <div class="moreButton">
@@ -33,11 +33,11 @@
                     More...<img id="moreArrow" src="..\icons\arrow.png" alt="more"> 
                 </button>
                 <div id="myDropdown" class="moreContent">
-                    <a href="">Send Friend Request</a>
-                    <a href="">Follow</a>
+                    <a href="" id="SFRButton" onclick="friendRequestToggle(); return false" >Send Friend Request</a>
+                    <a href="" id="followButton" onclick="followToggle(); return false" >Follow</a>
                     <hr>
-                    <a href="">Mute</a>
-                    <a href="">Block</a>
+                    <a href="" id="muteButton" onclick="muteToggle(); return false">Mute</a>
+                    <a href="" id="blockButton" onclick="blockToggle(); return false">Block</a>
                     <!-- used ChatGPT to troubleshoot why report function shows for a split second (solution is the "return false") -->
                     <a href="" onclick="reportPopupToggle(); return false">Report</a>
                 </div>
@@ -67,17 +67,19 @@
 
     </section>
 
+    <!-- ChatGPT: create blured background -->
+    <div id="blurBackground" onclick="reportPopupToggle();"></div>
+
     <!-- report field-->
     <section id="reportPopup" class="popup" >
         <h1>Report User</h1>
         <br>
         <p>Please Select Why You Are Reporting Them</p>
         <br>
-        <select name="" id="">
-            <option value="">Inapropriate/Offensive Photo</option>
-            <option value="">Inapropriate/Offensive Name</option>
-            <option value="">Hate Speach</option>
-            <option value="">Inapropriate Name</option>
+        <select name="" id="reportOptions">
+            <option value="">Inappropriate/Offensive Photo</option>
+            <option value="">Inappropriate/Offensive Name</option>
+            <option value="">Hate Speech</option>
             <option value="">Other</option>
         </select>
         <br><br><hr><br>

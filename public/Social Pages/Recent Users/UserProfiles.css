@@ -39,12 +39,12 @@
     /* border-style: solid; */
     font-size: 30px;
 }
-#friendCount{
+.friendCount{
     grid-column: 1/3;
     /* border-style: solid; */
     font-size: 20px;
 }
-#followerCount{
+.followerCount{
     grid-column: 3/5;
     /* border-style: solid; */
     font-size: 20px;
@@ -82,6 +82,7 @@
 }
 
 
+
 .popup { /* credit to Google Gemini for "how to make a popup that doesnt move everything else"  */
     position: fixed; /* Removes from document flow, relative to screen */
     top: 50%;
@@ -95,8 +96,10 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     border-style: solid;
     display: none;
+}/* gemini end */
+#reportOptions{
+    width: 200px;
 }
-
 #reportBox{
     box-sizing: border-box;
     width: 200px;
@@ -115,6 +118,24 @@
     text-align: center;
 }
 
+#blurBackground { /* chatgpt for how to blur*/
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 999;
+}
+
+#blurBackground.show {
+    display: block;
+}
+/* gpt end */
 
 .lowerBox{
     /* border-style: solid; */
