@@ -6,6 +6,7 @@
     <title>Document</title>
     <link href="..\..\main-style.css" rel="stylesheet" >
     <link rel="stylesheet" href="UserProfiles.css">
+    <script src="userProfiles.js"></script>
 </head>
 <body>
     <header>
@@ -26,17 +27,70 @@
             <p id="friendCount">10</p>
             <p id="followerCount">100</p>
 
-            <!-- TODO: report,mute,block drop down menu buttons thing here -->
+            <!-- credit to https://www.w3schools.com/howto/howto_js_dropdown.asp -->
+            <div class="moreButton">
+                <button onclick="moreOptions()" class="dropbtn">
+                    More...<img id="moreArrow" src="..\icons\arrow.png" alt="more"> 
+                </button>
+                <div id="myDropdown" class="moreContent">
+                    <a href="">Send Friend Request</a>
+                    <a href="">Follow</a>
+                    <hr>
+                    <a href="">Mute</a>
+                    <a href="">Block</a>
+                    <!-- used ChatGPT to troubleshoot why report function shows for a split second (solution is the "return false") -->
+                    <a href="" onclick="reportPopupToggle(); return false">Report</a>
+                </div>
+            </div>
+            
         </div>
-
+        
         <div class="lowerBox">
-            <p>Favorite Games</p>
+            <h2>Favorite Games</h2>
+            <div class="gameImg">
+                <p>Img1</p>
+            </div>
+            <div class="gameImg">
+                <p>Img2</p>
+            </div>
         </div>
     
         <div class="lowerBox">
-            <p>Recent Games</p>
+            <h2>Recent Games</h2>
+            <div class="gameImg">
+                <p>Img1</p>
+            </div>
+            <div class="gameImg">
+                <p>Img2</p>
+            </div>
         </div>
 
+    </section>
+
+    <!-- report field-->
+    <section id="reportPopup" class="popup" >
+        <h1>Report User</h1>
+        <br>
+        <p>Please Select Why You Are Reporting Them</p>
+        <br>
+        <select name="" id="">
+            <option value="">Inapropriate/Offensive Photo</option>
+            <option value="">Inapropriate/Offensive Name</option>
+            <option value="">Hate Speach</option>
+            <option value="">Inapropriate Name</option>
+            <option value="">Other</option>
+        </select>
+        <br><br><hr><br>
+        <textarea type="text" placeholder="More Information (optional)" id="reportBox"></textarea>
+        <br><br>
+        <button id="reportCancel" onclick="reportPopupToggle()">Cancel</button>
+        <button id="reportConfirm" onclick="reportPopupToggle(); reportFeedbackToggle();">Report</button>
+    </section>
+    <!--Report feedback window-->
+    <section id="reportFeedback" class="popup">
+        <p>Report Successfully Sent</p>
+        <br>
+        <button onclick="reportFeedbackToggle()">Done</button>
     </section>
 
 </body>
