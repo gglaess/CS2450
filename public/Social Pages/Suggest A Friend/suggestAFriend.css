@@ -12,9 +12,7 @@ select{
 button{
     font-size: 25px;
 }
-footer{
-    max-width: fit-content;
-}
+
 img{
     border: 1px;
     margin: auto;
