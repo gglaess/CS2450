@@ -107,6 +107,7 @@
     text-align: left;
     vertical-align: top;
     resize: none;
+    padding: 5px;
 }
 #reportCancel{
     float: left;
