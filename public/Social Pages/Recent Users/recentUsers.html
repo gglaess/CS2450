@@ -6,6 +6,8 @@
     <title>Document</title>
     <link href="..\..\main-style.css" rel="stylesheet" >
     <link href="recentUsers.css" rel="stylesheet" >
+    <link href="UserProfiles.css" rel="stylesheet" >
+    <script src="userProfiles.js"></script>
 </head>
 
 <body>
@@ -30,7 +32,7 @@
             </a>
             
             <!-- TODO: Add more confirmation/features to the report function -->
-            <button type = "button" class="report-user-btn" data-username="RogueTurnip12" onclick="alert('Report Submitted')">Report User</button>
+            <button type = "button" class="report-user-btn" data-username="RogueTurnip12" onclick="reportPopupToggle(); return false">Report User</button>
             
         </div>
     </div>
@@ -45,11 +47,39 @@
                 <button type = "button" class="view-profile-btn" data-username="SwiftBadger42">View Profile</button>
             </a>
 
-            <button type = "button" class="report-user-btn" data-username="SwiftBadger42" onclick="alert('Suggestion Sent!')">Report User</button>
+            <button type = "button" class="report-user-btn" data-username="SwiftBadger42" onclick="reportPopupToggle(); return false">Report User</button>
             
         </div>
     </div>
 
+    <!-- Report function coppied from UserProfile1 -->
+    <!-- ChatGPT: create blured background -->
+    <div id="blurBackground" onclick="reportPopupToggle();"></div>
+
+    <!-- report field-->
+    <section id="reportPopup" class="popup" >
+        <h1>Report User</h1>
+        <br>
+        <p>Please Select Why You Are Reporting Them</p>
+        <br>
+        <select name="" id="reportOptions">
+            <option value="">Inappropriate/Offensive Photo</option>
+            <option value="">Inappropriate/Offensive Name</option>
+            <option value="">Hate Speech</option>
+            <option value="">Other</option>
+        </select>
+        <br><br><hr><br>
+        <textarea type="text" placeholder="More Information (optional)" id="reportBox"></textarea>
+        <br><br>
+        <button id="reportCancel" onclick="reportPopupToggle()">Cancel</button>
+        <button id="reportConfirm" onclick="reportPopupToggle(); reportFeedbackToggle();">Report</button>
+    </section>
+    <!--Report feedback window-->
+    <section id="reportFeedback" class="popup">
+        <p>Report Successfully Sent</p>
+        <br>
+        <button onclick="reportFeedbackToggle()">Done</button>
+    </section>
     
     <footer>
         <a href="..\..\home-page.html">
