@@ -39,8 +39,8 @@
   <footer>
     <span><strong>Plaza</strong></span>
     <a href="Social Pages/Social-HomePage.html">Social</a>
-    <span>Messages</span>
-    <span>Settings</span>
+    <a href="Messages/MessagesPage.html">Messages</a>
+    <a href="Settings/SettingsPage.html">Settings</a>
   </footer>
 
   <script>
@@ -62,12 +62,12 @@
     ];
 
     let activeGames = [
-      { id: 'gta', name: 'GTA VI', genre: 'Action-Adventure', friends: 3, all: 42 },
-      { id: 'rl', name: 'Madden NFL 27', genre: 'Sports', friends: 2, all: 28 },
-      { id: 'apex', name: 'Apex Legends', genre: 'Battle Royale', friends: 3, all: 54 },
-      { id: 'mc', name: 'Minecraft', genre: 'Sandbox', friends: 2, all: 31 },
-      { id: 'lol', name: 'League of Legends', genre: 'MOBA', friends: 1, all: 49 },
-      { id: 'zel', name: 'CoD: MW4 ', genre: 'FPS', friends: 2, all: 23 }
+      { id: 'gta', name: 'GTA VI', genre: 'Action-Adventure', friends: 3, all: 42, page: 'GTA6Menu.html'},
+      { id: 'rl', name: 'Madden NFL 27', genre: 'Sports', friends: 2, all: 28, page: 'MaddenNFL27Menu.html' },
+      { id: 'apex', name: 'Apex Legends', genre: 'Battle Royale', friends: 3, all: 54, page: 'ApexLegendsMenu.html' },
+      { id: 'mc', name: 'Minecraft', genre: 'Sandbox', friends: 2, all: 31, page: 'MinecraftMenu.html' },
+      { id: 'lol', name: 'League of Legends', genre: 'MOBA', friends: 1, all: 49, page: 'LeagueOfLegendsMenu.html' },
+      { id: 'zel', name: 'CoD: MW4 ', genre: 'FPS', friends: 2, all: 23, page: 'CODMW4Menu.html' }
     ];
 
     const library = [
@@ -94,6 +94,7 @@
         const count = showAll ? game.all : game.friends;
         return `
           <div class="card"
+               onclick="openGame('${game.page}')"
                draggable="${isEditing}"
                ondragstart="dragStart(event, ${i})"
                ondragover="dragOver(event)"
@@ -192,6 +193,11 @@
     function toggleMode() {
       showAll = !showAll;
       render();
+    }
+
+    function openGame(page) { //ChatGPT to figure out how to link to pages
+      if (isEditing) return;
+      window.location.href = `Game Hub pages/${page}`;
     }
 
     document.addEventListener('keydown', e => {
