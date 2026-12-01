@@ -7,6 +7,8 @@
     <title>Document</title>
     <link href="..\..\main-style.css" rel="stylesheet" >
     <link href="suggestAFriend.css" rel="stylesheet" >
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="suggestAFriend.js"></script>
 </head>
 
 <body>
@@ -17,41 +19,58 @@
         </a>
     </header>
     
-    
-
-    <!--Eventually use JS to remove one option when its selected-->
     <section id="selectArea">
         <!-- icon to fill space -->
         <img src="..\icons\suggestFriendIcon.png" alt="Suggest Icon">
 
         <p>Suggest
-            <select name="" id="">
-                <option value="">FrostPanda18</option>
-                <option value="">SilentCactus27</option>
-                <option value="">CosmicOtter90</option>
-                <option value="">CrispyToast71</option>
-                <option value="">VelvetFalcon63</option>
-                <option value="">LunarViper99</option>
+            <select name="" id="user1">
+                <option value="" disabled selected>Select a User</option>
+                <option value="FrostPanda18">FrostPanda18</option>
+                <option value="SilentCactus27">SilentCactus27</option>
+                <option value="CosmicOtter90">CosmicOtter90</option>
+                <option value="CrispyToast71">CrispyToast71</option>
+                <option value="VelvetFalcon63">VelvetFalcon63</option>
+                <option value="LunarViper99">LunarViper99</option>
             </select>
             as a friend to
-            <select name="" id="">
-                <option value="">FrostPanda18</option>
-                <option value="">SilentCactus27</option>
-                <option value="">CosmicOtter90</option>
-                <option value="">CrispyToast71</option>
-                <option value="">VelvetFalcon63</option>
-                <option value="">LunarViper99</option>
+            <select name="" id="user2">
+                <option value="" disabled selected>Select a User</option>
+                <option value="FrostPanda18">FrostPanda18</option>
+                <option value="SilentCactus27">SilentCactus27</option>
+                <option value="CosmicOtter90">CosmicOtter90</option>
+                <option value="CrispyToast71">CrispyToast71</option>
+                <option value="VelvetFalcon63">VelvetFalcon63</option>
+                <option value="LunarViper99">LunarViper99</option>
             </select>
         </p>
         
         <br>
         <br>
 
-        <button id="submit" onclick="alert('Suggestion Sent!')">Submit</button>
-
+        <button id="submit" onclick="editConfirmationText();">Submit</button>
 
     </section>
+    <!-- ChatGPT: create blured background -->
+    <div id="blurBackground"></div>
     
+    <section id="suggestConfirm" class="popup">
+
+        <h1>Confirm Suggestion</h1>
+        <hr><br>
+        <p>Send a suggestion that user <strong><span id="username1">(username1)</span></strong> should be a friend of <strong><span id="username2">(username2)</span></strong>?</p>
+        <br>
+        <button id="leftButton" onclick="suggestConfirmation()">Cancel</button>
+        <button id="rightButton" onclick="submitFeedbackToggle();suggestConfirmation();">Suggest</button>
+    </section>
+
+    <section id="suggestFeedback" class="popup">
+        <h1>Suggestion Successfully Sent!</h1>
+        <br>
+        <button onclick="submitFeedbackToggle()">Done</button>
+    </section>
+
+
     <footer>
         <a href="..\../home-page.html">Plaza</a> 
         <a href="../Social-HomePage.html">Social</a>
