@@ -18,3 +18,54 @@ img{
     margin: auto;
     width: 300px;
 }
+
+.popup { /* credit to Google Gemini for "how to make a popup that doesnt move everything else"  */
+    position: fixed; /* Removes from document flow, relative to screen */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the element */
+    z-index: 1000; /* Ensures it sits on top of other content */
+    
+    /* Basic styling */
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-style: solid;
+    display: none;
+    padding: 30px;
+}/* gemini end */
+.popup .h1{
+    align-items: center;
+}
+#leftButton{
+    float: left;
+    margin-left: 20px;
+}
+#rightButton{
+    float: right;
+    margin-right: 20px;
+}
+#suggestFeedback{
+    text-align: center; 
+}
+
+
+#blurBackground { /* chatgpt for how to blur*/
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 999;
+}
+#blurBackground.show {
+    display: block;
+}
+.show{
+    display: block;
+}
