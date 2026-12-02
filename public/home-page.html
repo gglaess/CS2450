@@ -49,25 +49,25 @@
     let draggedIndex = null;
 
     const tags = [
-    'SwiftBadger42',
-    'LunarViper99',
-    'CrispyToast71',
-    'FrostPanda18',
-    'TurboWalrus84',
-    'VelvetFalcon63',
-    'SilentCactus27',
-    'NeonWombat55',
-    'RogueTurnip12',
-    'CosmicOtter90'
+      'SwiftBadger42',
+      'LunarViper99',
+      'CrispyToast71',
+      'FrostPanda18',
+      'TurboWalrus84',
+      'VelvetFalcon63',
+      'SilentCactus27',
+      'NeonWombat55',
+      'RogueTurnip12',
+      'CosmicOtter90'
     ];
 
     let activeGames = [
-      { id: 'gta', name: 'GTA VI', genre: 'Action-Adventure', friends: 3, all: 42, page: 'GTA6Menu.html'},
-      { id: 'rl', name: 'Madden NFL 27', genre: 'Sports', friends: 2, all: 28, page: 'MaddenNFL27Menu.html' },
-      { id: 'apex', name: 'Apex Legends', genre: 'Battle Royale', friends: 3, all: 54, page: 'ApexLegendsMenu.html' },
-      { id: 'mc', name: 'Minecraft', genre: 'Sandbox', friends: 2, all: 31, page: 'MinecraftMenu.html' },
-      { id: 'lol', name: 'League of Legends', genre: 'MOBA', friends: 1, all: 49, page: 'LeagueOfLegendsMenu.html' },
-      { id: 'zel', name: 'CoD: MW4 ', genre: 'FPS', friends: 2, all: 23, page: 'CODMW4Menu.html' }
+      { id: 'gta', name: 'GTA VI', genre: 'Action-Adventure', friends: 3, all: 42 },
+      { id: 'madden', name: 'Madden NFL 27', genre: 'Sports', friends: 2, all: 28 },
+      { id: 'apex', name: 'Apex Legends', genre: 'Battle Royale', friends: 3, all: 54 },
+      { id: 'mc', name: 'Minecraft', genre: 'Sandbox', friends: 2, all: 31 },
+      { id: 'lol', name: 'League of Legends', genre: 'MOBA', friends: 1, all: 49 },
+      { id: 'zel', name: 'CoD: MW4', genre: 'FPS', friends: 2, all: 23 }
     ];
 
     const library = [
@@ -94,7 +94,7 @@
         const count = showAll ? game.all : game.friends;
         return `
           <div class="card"
-               onclick="openGame('${game.page}')"
+               onclick="openGame('${game.id}')"
                draggable="${isEditing}"
                ondragstart="dragStart(event, ${i})"
                ondragover="dragOver(event)"
@@ -195,9 +195,9 @@
       render();
     }
 
-    function openGame(page) { //ChatGPT to figure out how to link to pages
+    function openGame(gameId) {
       if (isEditing) return;
-      window.location.href = `Game Hub pages/${page}`;
+      window.location.href = `game-dashboard.html?id=${gameId}`;
     }
 
     document.addEventListener('keydown', e => {

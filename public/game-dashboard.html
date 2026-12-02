@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Dashboard</title>
+  <link rel="stylesheet" href="main-style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="left-controls">
+      <button onclick="window.location.href='home-page.html'">&larr; Back to Plaza</button>
+      <div>
+        <strong id="gameTitle" class="dashboard-game-title">Loading...</strong>
+        <span id="gameGenre" class="dashboard-game-genre"></span>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <span id="onlineCount">0 online</span>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <!-- Left Column: Who is Playing -->
+    <aside class="panel">
+      <div class="panel-title">
+        <span>Active Players</span>
+        <span id="playerSubCount" class="panel-sub"></span>
+      </div>
+      <div id="playerList"></div>
+    </aside>
+
+    <!-- Right Column: Reddit-style Discussions -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>Game Discussions</span>
+        <span class="panel-sub">Hot &bull; New</span>
+      </div>
+
+      <!-- Create Post -->
+      <div class="new-post-box">
+        <input type="text" id="postTitleInput" placeholder="Post title (e.g., Looking for 1 more for ranked...)" />
+        <textarea id="postBodyInput" rows="2" placeholder="Share tips, clips, or LFG details..."></textarea>
+        <button onclick="createPost()">Post Discussion</button>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="feed"></div>
+    </section>
+  </div>
+
+  <footer>
+    <a href="home-page.html"><strong>Plaza</strong></a>
+    <a href="Social Pages/Social-HomePage.html">Social</a>
+    <a href="Messages/MessagesPage.html">Messages</a>
+    <a href="Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script>
+    const tags = [
+      'SwiftBadger42',
+      'LunarViper99',
+      'CrispyToast71',
+      'FrostPanda18',
+      'TurboWalrus84',
+      'VelvetFalcon63',
+      'SilentCactus27',
+      'NeonWombat55',
+      'RogueTurnip12',
+      'CosmicOtter90'
+    ];
+
+    // Tailored data per game (matches the exact friend counts & tags from the Plaza)
+    const gamesDB = {
+      gta: {
+        name: 'GTA VI',
+        genre: 'Action-Adventure',
+        friends: 3,
+        all: 42,
+        activities: ['Vice Beach Free Roam', 'Heist Prep • 12m', 'Street Race Lobby', 'In Garage'],
+        posts: [
+          {
+            id: 101,
+            author: 'FrostPanda18',
+            time: '1h ago',
+            title: 'Need 1 more for the Vice City Bank Heist finale',
+            body: 'Cutting 25% each. Have the getaway chopper ready, just need someone who can hack fast.',
+            votes: 19,
+            userVoted: 0,
+            comments: [
+              { author: 'SilentCactus27', text: 'I am on right now, invite me!' }
+            ]
+          },
+          {
+            id: 102,
+            author: 'CosmicOtter90',
+            time: '4h ago',
+            title: 'Fastest sports car after the Day 1 patch?',
+            body: 'Tested the Banshee GTS vs the new Pegassi—anyone got lap times yet?',
+            votes: 34,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      },
+      madden: {
+        name: 'Madden NFL 27',
+        genre: 'Sports',
+        friends: 2,
+        all: 28,
+        activities: ['Online H2H • Q3', 'Ultimate Team Menu', 'Franchise Draft', 'Superstar Showdown'],
+        posts: [
+          {
+            id: 201,
+            author: 'CrispyToast71',
+            time: '3h ago',
+            title: 'How are you guys stopping the RPO slant spam?',
+            body: 'Cover 3 Hard Flat works sometimes but leaves the seams wide open. Any adjustments?',
+            votes: 12,
+            userVoted: 0,
+            comments: [
+              { author: 'VelvetFalcon63', text: 'Shade underneath and user the weakside LB.' }
+            ]
+          }
+        ]
+      },
+      apex: {
+        name: 'Apex Legends',
+        genre: 'Battle Royale',
+        friends: 3,
+        all: 54,
+        activities: ['Ranked Trios • Top 5', 'Firing Range', 'Mixtape: Control', 'In Lobby'],
+        posts: [
+          {
+            id: 301,
+            author: 'FrostPanda18',
+            time: '45m ago',
+            title: 'LF1 Diamond+ for Ranked push tonight',
+            body: 'Running Bangalore + Conduit, need a solid Recon or Controller legend.',
+            votes: 8,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      },
+      mc: {
+        name: 'Minecraft',
+        genre: 'Sandbox',
+        friends: 2,
+        all: 31,
+        activities: ['Survival Realm (Day 142)', 'Bedwars Duos', 'Creative Redstone World', 'Nether Hub'],
+        posts: [
+          {
+            id: 401,
+            author: 'VelvetFalcon63',
+            time: '6h ago',
+            title: 'Finished the automated iron farm at spawn!',
+            body: 'Chest room is right below the villager trading hall. Help yourselves to stacks.',
+            votes: 41,
+            userVoted: 0,
+            comments: [
+              { author: 'CrispyToast71', text: 'Absolute lifesaver, needed hoppers for the storage system.' }
+            ]
+          }
+        ]
+      },
+      lol: {
+        name: 'League of Legends',
+        genre: 'MOBA',
+        friends: 1,
+        all: 49,
+        activities: ['Ranked Solo/Duo • 22m', 'ARAM Lobby', 'Champion Select', 'Teamfight Tactics'],
+        posts: [
+          {
+            id: 501,
+            author: 'LunarViper99',
+            time: '2h ago',
+            title: 'Anyone want to run Clash this weekend?',
+            body: 'We currently have Top, Mid, and Support locked in. Looking for Jungle & ADC.',
+            votes: 15,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      },
+      zel: {
+        name: 'CoD: MW4',
+        genre: 'FPS',
+        friends: 2,
+        all: 23,
+        activities: ['Search & Destroy • 4-3', 'Gunsmith Loadouts', 'Hardpoint', 'Zombies Round 18'],
+        posts: [
+          {
+            id: 601,
+            author: 'CrispyToast71',
+            time: '1h ago',
+            title: 'Zero-recoil M4A1 build for S&D',
+            body: 'Run the high-grain rounds with the FSS rear grip—feels laser accurate across mid.',
+            votes: 27,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      }
+    };
+
+    // Fallback generator if user adds a library game (Overwatch 2, CS2, etc.)
+    const fallbackNames = {
+      ow2: { name: 'Overwatch 2', genre: 'Hero Shooter', friends: 4, all: 37 },
+      cs2: { name: 'Counter-Strike 2', genre: 'Tactical FPS', friends: 2, all: 61 },
+      fn:  { name: 'Fortnite', genre: 'Battle Royale', friends: 5, all: 88 },
+      dl2: { name: 'NBA 2K27', genre: 'Sports', friends: 1, all: 19 }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const gameId = params.get('id') || 'gta';
+
+    const currentGame = gamesDB[gameId] || {
+      ...(fallbackNames[gameId] || { name: 'Game Hub', genre: 'Multiplayer', friends: 2, all: 20 }),
+      activities: ['In Match', 'In Lobby', 'Ranked Queue', 'Main Menu'],
+      posts: [
+        {
+          id: 999,
+          author: 'SwiftBadger42',
+          time: '1h ago',
+          title: 'Anyone on right now?',
+          body: 'Looking to group up for a few games!',
+          votes: 5,
+          userVoted: 0,
+          comments: []
+        }
+      ]
+    };
+
+    let posts = currentGame.posts;
+
+    // Generates the exact same friends shown on the Plaza card, plus extra online players
+    function buildRoster() {
+      const roster = [];
+      const friendCount = currentGame.friends;
+
+      // 1. Exact friends from home-page.html formula
+      for (let i = 0; i < friendCount; i++) {
+        const tag = tags[(i * 3 + friendCount) % tags.length];
+        roster.push({
+          tag,
+          isFriend: true,
+          activity: currentGame.activities[i % currentGame.activities.length],
+          joinable: i % 2 === 0
+        });
+      }
+
+      // 2. Fill remaining spots with non-friend players online
+      for (let i = 0; i < tags.length && roster.length < 6; i++) {
+        const tag = tags[(i + friendCount) % tags.length];
+        if (!roster.some(p => p.tag === tag)) {
+          roster.push({
+            tag,
+            isFriend: false,
+            activity: currentGame.activities[(i + 1) % currentGame.activities.length],
+            joinable: i % 3 !== 0
+          });
+        }
+      }
+      return roster;
+    }
+
+    function initDashboard() {
+      document.title = `${currentGame.name} - Dashboard`;
+      document.getElementById('gameTitle').innerText = currentGame.name;
+      document.getElementById('gameGenre').innerText = currentGame.genre;
+      document.getElementById('onlineCount').innerText = `${currentGame.all} online (${currentGame.friends} friends)`;
+      document.getElementById('playerSubCount').innerText = `${currentGame.all} total`;
+
+      const roster = buildRoster();
+      const playerList = document.getElementById('playerList');
+      playerList.innerHTML = roster.map(p => `
+        <div class="player-row">
+          <div>
+            <div>
+              <strong>${p.tag}</strong>
+              ${p.isFriend ? '<span class="badge-friend">Friend</span>' : ''}
+            </div>
+            <div class="player-status">${p.activity}</div>
+          </div>
+          ${p.joinable ? `<button onclick="alert('Invite sent to ${p.tag}!')">Join</button>` : `<span class="status-full">Full</span>`}
+        </div>
+      `).join('');
+
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const feed = document.getElementById('feed');
+      feed.innerHTML = posts.map(post => `
+        <div class="post-card">
+          <div class="vote-col">
+            <button class="vote-btn ${post.userVoted === 1 ? 'voted' : ''}" onclick="vote(${post.id}, 1)">▲</button>
+            <span>${post.votes}</span>
+            <button class="vote-btn ${post.userVoted === -1 ? 'voted' : ''}" onclick="vote(${post.id}, -1)">▼</button>
+          </div>
+          <div class="post-content">
+            <div class="post-meta">Posted by <strong>${post.author}</strong> &bull; ${post.time}</div>
+            <div class="post-title">${post.title}</div>
+            <div class="post-body">${post.body}</div>
+            <div class="post-actions" onclick="toggleComments(${post.id})">
+              💬 ${post.comments.length} Comments
+            </div>
+
+            <div class="comments-section" id="comments-${post.id}">
+              ${post.comments.map(c => `
+                <div class="comment-item"><strong>${c.author}:</strong> ${c.text}</div>
+              `).join('')}
+              <div class="comment-form">
+                <input type="text" id="comment-input-${post.id}" placeholder="Write a reply..." />
+                <button onclick="addComment(${post.id})">Reply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function vote(postId, dir) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      if (post.userVoted === dir) {
+        post.votes -= dir;
+        post.userVoted = 0;
+      } else {
+        post.votes += (dir - post.userVoted);
+        post.userVoted = dir;
+      }
+      renderPosts();
+    }
+
+    function toggleComments(postId) {
+      document.getElementById(`comments-${postId}`).classList.toggle('open');
+    }
+
+    function addComment(postId) {
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = posts.find(p => p.id === postId);
+      post.comments.push({ author: 'User 1', text });
+      renderPosts();
+      document.getElementById(`comments-${postId}`).classList.add('open');
+    }
+
+    function createPost() {
+      const titleInput = document.getElementById('postTitleInput');
+      const bodyInput = document.getElementById('postBodyInput');
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+
+      if (!title) return;
+
+      posts.unshift({
+        id: Date.now(),
+        author: 'User 1',
+        time: 'Just now',
+        title,
+        body: body || '',
+        votes: 1,
+        userVoted: 1,
+        comments: []
+      });
+
+      titleInput.value = '';
+      bodyInput.value = '';
+      renderPosts();
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>
