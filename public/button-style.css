@@ -2,12 +2,6 @@ a{
     /* here to remove underline in text */
     text-decoration: none;
 }
-#socialButtons{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
 
 button{
     width: 250px;
@@ -16,6 +10,14 @@ button{
     display: flex;
     align-items: center;
 }
+
+#groupButtons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
 img{
     max-width: 100px;
     max-height: 100px;

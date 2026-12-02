@@ -1,14 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="..\main-style.css">
+    <link href="..\main-style.css" rel="stylesheet" >
+    <link href="..\button-style.css" rel="stylesheet" >
 </head>
-<body>
-    <p>Settings Page</p>
 
+<body>
+
+    <!--General title area-->
+    <header>
+        <h1 id="title">Settings</h1>
+    </header>
+    
+    <!--All buttons, <a> will wrap buttons later-->
+    <section id="groupButtons">
+        
+        <a href="">
+            <button>
+                Account Info
+                <img src="icons/profile-user-account.png" alt="profile icon">
+            </button>
+        </a>
+
+        <a href="">
+            <button>
+                <img src="icons/4020631-200.png" alt="lock icon">
+                Privacy
+            </button>
+        </a>
+
+        <a href="">
+            <button>
+                Blocked Accounts
+                <img src="icons/profile-user-block.png" alt="block icon">
+            </button>
+        </a>
+
+        <a href="">
+            <button>
+                <img src="icons/help.png" alt="help icon">
+                Help
+            </button>
+        </a>
+        
+    </section>
+    
     <footer>
         <a href="..\home-page.html">Plaza</a>
         <a href="..\Social Pages/Social-HomePage.html">Social</a>
