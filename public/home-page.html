@@ -13,7 +13,7 @@
   <!-- Primary Top Header (Fades out on scroll) -->
   <header id="topHeader">
     <div class="left-controls">
-      <span class="plaza-badge">TSC</span>
+      <span class="plaza-badge">STIX</span>
       <strong>Welcome, HappyDragon22!</strong>
     </div>
 
@@ -31,7 +31,7 @@
 
   <!-- Compact Left Vertical Info Bar (Fades in on scroll) -->
   <aside class="vertical-hud vertical-hud-left" id="verticalHud" aria-label="Compact Status Bar">
-    <span class="plaza-badge hud-badge">TSC</span>
+    <span class="plaza-badge hud-badge">STIX</span>
 
     <div class="hud-divider"></div>
 
@@ -611,25 +611,25 @@
         if (arrowBtn) {
           arrowBtn.addEventListener('click', e => {
             e.stopPropagation();
-            hLenis.scrollTo(hLenis.targetScroll + 170);
+            hLenis.scrollTo(hLenis.targeSTIXroll + 170);
           });
         }
 
         let isPointerDown = false;
         let startX = 0;
-        let startScroll = 0;
+        let starSTIXroll = 0;
 
         shell.addEventListener('pointerdown', e => {
           if (e.target.closest('.stats-scroll-arrow')) return;
           isPointerDown = true;
           startX = e.clientX;
-          startScroll = hLenis.targetScroll;
+          starSTIXroll = hLenis.targeSTIXroll;
         });
 
         window.addEventListener('pointermove', e => {
           if (!isPointerDown) return;
           const dx = e.clientX - startX;
-          hLenis.scrollTo(startScroll - dx * 1.4, { immediate: false });
+          hLenis.scrollTo(starSTIXroll - dx * 1.4, { immediate: false });
         });
 
         window.addEventListener('pointerup', () => {
