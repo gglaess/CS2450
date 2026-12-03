@@ -1,0 +1,173 @@
+/* Social Homepage Styles */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.social-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-title-group h1 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Main Social Wrapper */
+.social-wrapper {
+  max-width: 502px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+}
+
+/* Full-Width Vertical Cartridge Stack */
+#groupButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.social-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Neo-Brutalist Social Cartridge Card */
+.social-card {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.social-card:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translate(-3px, -3px);
+  box-shadow: 16px 16px 0px var(--ink);
+}
+
+.social-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.social-card-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* Framed Square Icon Box */
+.social-icon-box {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  background: var(--surface-alt);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.social-card:hover .social-icon-box {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0px var(--ink-muted);
+}
+
+.social-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: filter 0.15s ease;
+}
+
+.social-card:hover .social-icon-box img {
+  filter: invert(1);
+}
+
+.social-title {
+  font-size: clamp(19px, 2.4vw, 24px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.social-arrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.social-card:hover .social-arrow {
+  transform: translateX(5px);
+}
+
+/* Clearance from Left Vertical HUD when scrolled on medium viewports */
+@media (max-width: 1280px) {
+  body.scrolled .social-wrapper {
+    padding-left: 118px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .social-card {
+    padding: 16px 18px;
+  }
+
+  .social-icon-box {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    padding: 10px;
+  }
+
+  .social-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .social-wrapper {
+    padding-left: 102px;
+    padding-right: 16px;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}
