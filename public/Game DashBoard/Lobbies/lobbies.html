@@ -12,6 +12,8 @@
     <div class="left-controls">
       <button id="backButton">&larr; Back to Dashboard</button>
     </div>
+
+    
   </header>
 
   <main class="lobby-container">
@@ -122,7 +124,6 @@
       const countText = `${players.length} / ${capacity}`;
 
       document.getElementById('lobbyCount').innerText = countText;
-      document.getElementById('lobbyHeaderCount').innerText = `${countText} Players`;
       document.getElementById('joinButton').innerText = joined ? 'Leave Lobby' : 'Join Lobby';
       document.getElementById('joinButton').classList.toggle('leave-lobby-btn', joined);
       document.getElementById('lobbyPlayers').innerHTML = players.map(player => `
