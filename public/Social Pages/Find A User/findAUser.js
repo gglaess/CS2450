@@ -2,26 +2,18 @@ function filterShow(){
     const filterBox = document.getElementById("filter");
     const matchmakeBox = document.getElementById("matchmake");
 
-    if (filterBox.classList.contains("hidden")){
-
-        filterBox.classList.toggle("hidden");
-
-        if(!matchmakeBox.classList.contains("hidden")){
-            matchmakeBox.classList.toggle("hidden");
-        }
-    }
+    filterBox.classList.remove("hidden");
+    matchmakeBox.classList.add("hidden");
 }
 
 function matchmakeShow(){
-   const filterBox = document.getElementById("filter");
+    const filterBox = document.getElementById("filter");
     const matchmakeBox = document.getElementById("matchmake");
 
-    if (matchmakeBox.classList.contains("hidden")){
+    matchmakeBox.classList.remove("hidden");
+    filterBox.classList.add("hidden");
+}
 
-        matchmakeBox.classList.toggle("hidden");
-
-        if(!filterBox.classList.contains("hidden")){
-            filterBox.classList.toggle("hidden");
-        }
-    }
+function loadGifShow(){
+    document.getElementById("loadingGif").classList.remove("hideImg");
 }

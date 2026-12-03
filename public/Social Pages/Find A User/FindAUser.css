@@ -50,8 +50,15 @@ footer{
     flex-direction: column;
 }
 #matchmake{
-    gap: 70%;
+    gap: 5%;
+}
+#matchmake img{
+    align-self: center;
+    max-width: 250px;
 }
 #filter.hidden, #matchmake.hidden{
     display: none;
+}
+.hideImg{
+    opacity: 0;
 }
