@@ -1,0 +1,40 @@
+#friendsList{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.friend{
+    border-style: solid;
+    display: table;
+    font-size: 20px;
+    width: 75%;
+}
+.friend p{
+    display: table-cell;
+    vertical-align: top;
+    float: left;
+}
+.PFP{
+    border-style: solid;
+    border-left: 0px;
+    border-top: 0px;
+    border-bottom: 0px;
+    max-width: 100px;
+    display: table-cell;
+    float: left;
+}
+
+.view-profile-btn {
+    background-color: #75cddb;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    float: right;
+}

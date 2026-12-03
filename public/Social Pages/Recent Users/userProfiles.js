@@ -87,3 +87,16 @@ function blockToggle(){
   }
 
 }
+
+//for friends list
+function unfriend(){
+  if (document.getElementById("SFRButton").classList.contains("friended")){
+    document.getElementById("SFRButton").classList.toggle("friended");
+    document.getElementById("friendNumb").textContent =  Number(document.getElementById("friendNumb").textContent) -1;
+    document.getElementById("SFRButton").textContent = "Send Friend Request";
+  }
+  else{
+    friendRequestToggle();
+  }
+
+}
