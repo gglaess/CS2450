@@ -21,27 +21,31 @@
     
     <section id="selectArea">
         <!-- icon to fill space -->
-        <img src="..\icons\suggestFriendIcon.png" alt="Suggest Icon">
-
+        <section id="pfpFeedback" >
+            <img src="..\Icons\defaultPerson.png" alt="" class="profilePicture" id="pfp1">
+            <img src="..\Icons\arrowRight.png" alt="">
+            <img src="..\Icons\DefaultPerson.png" alt="" class="profilePicture" id="pfp2">
+        </section>
+        <br>
         <p>Suggest
-            <select name="" id="user1">
-                <option value="" disabled selected>Select a User</option>
-                <option value="FrostPanda18">FrostPanda18</option>
-                <option value="SilentCactus27">SilentCactus27</option>
+            <select name="" id="user1" onchange="changePFP(1)">
+                <option value="" disabled selected>Select a Friend</option>
                 <option value="CosmicOtter90">CosmicOtter90</option>
                 <option value="CrispyToast71">CrispyToast71</option>
-                <option value="VelvetFalcon63">VelvetFalcon63</option>
+                <option value="FrostPanda18">FrostPanda18</option>
                 <option value="LunarViper99">LunarViper99</option>
+                <option value="SilentCactus27">SilentCactus27</option>
+                <option value="VelvetFalcon63">VelvetFalcon63</option>
             </select>
             as a friend to
-            <select name="" id="user2">
-                <option value="" disabled selected>Select a User</option>
-                <option value="FrostPanda18">FrostPanda18</option>
-                <option value="SilentCactus27">SilentCactus27</option>
+            <select name="" id="user2" onchange="changePFP(2)">
+                <option value="" disabled selected>Select a Friend</option>
                 <option value="CosmicOtter90">CosmicOtter90</option>
                 <option value="CrispyToast71">CrispyToast71</option>
-                <option value="VelvetFalcon63">VelvetFalcon63</option>
+                <option value="FrostPanda18">FrostPanda18</option>
                 <option value="LunarViper99">LunarViper99</option>
+                <option value="SilentCactus27">SilentCactus27</option>
+                <option value="VelvetFalcon63">VelvetFalcon63</option>
             </select>
         </p>
         

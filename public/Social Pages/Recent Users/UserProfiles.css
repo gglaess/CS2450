@@ -18,6 +18,8 @@
     max-height: 30vh;
     border-style: solid;
     justify-content: center;
+    object-fit: cover;
+    object-position: center;
 }
 
 .tL{
