@@ -1,0 +1,30 @@
+#searchBar{
+    display: flex;
+    max-width: 75%;
+    min-width: 50%;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 5px;
+    font-size: 20px;
+}
+#searchArea{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+#sendReq{
+    display: flex;
+    width: fit-content;
+    font-size: 20px;
+    margin: 20px;
+}
+#otherButtons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    width: 200px;
+    gap: 5px;
+}

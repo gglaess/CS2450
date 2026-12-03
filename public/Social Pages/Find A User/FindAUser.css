@@ -1,0 +1,56 @@
+/* to put the choices to the top of the page */
+body{
+    justify-content: flex-start;
+}
+footer{
+    margin-top: auto;
+}
+
+#choices{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px;
+}
+#filterChoice, #matchmakeChoice{
+    width: 20%;
+}
+#filter{
+    display: grid;
+    grid-template-columns: auto auto auto auto; 
+    grid-template-rows: auto auto auto auto auto auto; 
+    gap: 5px;
+}
+
+#filter p{
+    grid-column: 1/5;
+}
+#filteredSearch{
+    grid-column: 1/5;
+}
+#comp{
+    grid-column: 1/3;
+}
+#cas{
+    grid-column: 3/5;
+}
+.popupbox{
+    border-style: solid;
+    position: fixed;
+    width: 50%;
+    height: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+}
+#matchmake{
+    gap: 70%;
+}
+.hidden{
+    display: none;
+}
