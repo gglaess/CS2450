@@ -1,42 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add New Friend</title>
-    <link href="..\..\main-style.css" rel="stylesheet" >
-    <link href="AddNewFriend.css" rel="stylesheet" >
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Friend</title>
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="AddNewFriend.css" />
 </head>
 <body>
-    <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../Social-HomePage.html'">&larr; Back to Social</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
         <h1 id="title">Add New Friends</h1>
-        <a href="..\Social-HomePage.html">
-            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
-        </a>
-    </header>
+      </div>
+    </div>
 
-    <section id="searchArea">
-        <h1>Search Username</h1>
-        <input type="search" name="" id="searchBar">
-        <button id="sendReq">Send Friend Request</button>
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../Social-HomePage.html'" title="Back to Social">
+      &larr;<br>SOCIAL
+    </button>
+  </aside>
+
+  <main class="add-friend-wrapper">
+    <section id="searchArea" class="cartridge-panel">
+      <div class="panel-header">
+        <h2>Search Username</h2>
+        <span class="panel-tag">DIRECT INVITE</span>
+      </div>
+
+      <input
+        type="search"
+        id="searchBar"
+        placeholder="Enter gamertag (e.g. RogueTurnip12)..."
+        autocomplete="off"
+      />
+
+      <div class="search-actions">
+        <button type="button" id="sendReq" class="primary-action-btn" onclick="sendFriendRequest()">Send Friend Request</button>
+      </div>
+
+      <div id="requestFeedback" class="request-feedback" role="status" aria-live="polite"></div>
     </section>
 
-    
     <section id="otherButtons">
-        <a href="..\Recent Users\recentUsers.html">
-            <button>Recently Played With Users</button>
-        </a>
-        
-        <a href="..\Find A User\FindAUser.html">
-            <button>Find a User</button>
-        </a>
-    </section>
+      <a href="../Recent Users/recentUsers.html" class="secondary-link">
+        <button type="button" class="secondary-card-btn">
+          <span>Recently Played With Users</span>
+          <span>&rarr;</span>
+        </button>
+      </a>
 
-    <footer>
-        <a href="..\../home-page.html">Plaza</a> 
-        <a href="../Social-HomePage.html">Social</a>
-        <a href="..\..\Messages/MessagesPage.html">Messages</a>
-        <a href="..\..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+      <a href="../Find A User/FindAUser.html" class="secondary-link">
+        <button type="button" class="secondary-card-btn">
+          <span>Find a User</span>
+          <span>&rarr;</span>
+        </button>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script>
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      document.body.classList.toggle('scrolled', scrollY > 75);
+    }
+
+    window.addEventListener('scroll', () => updateHeaderSwap(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => updateHeaderSwap(window.scrollY));
+    updateHeaderSwap(window.scrollY);
+
+    const KNOWN_USERS = {
+      rogueturnip12: { name: 'RogueTurnip12', url: '../Recent Users/UserProfile.html?user=RogueTurnip12', isFriend: false },
+      swiftbadger42: { name: 'SwiftBadger42', url: '../Recent Users/UserProfile.html?user=SwiftBadger42', isFriend: false },
+      neongecko84: { name: 'NeonGecko84', url: '../Recent Users/UserProfile.html?user=NeonGecko84', isFriend: false },
+      ironmoose37: { name: 'IronMoose37', url: '../Recent Users/UserProfile.html?user=IronMoose37', isFriend: false },
+      pixelwombat51: { name: 'PixelWombat51', url: '../Recent Users/UserProfile.html?user=PixelWombat51', isFriend: false },
+      frostferret08: { name: 'FrostFerret08', url: '../Recent Users/UserProfile.html?user=FrostFerret08', isFriend: false },
+      cosmicotter90: { name: 'CosmicOtter90', url: '../Friends List/FriendProfiles/FriendProfile.html?user=CosmicOtter90', isFriend: true },
+      crispytoast71: { name: 'CrispyToast71', url: '../Friends List/FriendProfiles/FriendProfile.html?user=CrispyToast71', isFriend: true },
+      frostpanda18: { name: 'FrostPanda18', url: '../Friends List/FriendProfiles/FriendProfile.html?user=FrostPanda18', isFriend: true },
+      lunarviper99: { name: 'LunarViper99', url: '../Friends List/FriendProfiles/FriendProfile.html?user=LunarViper99', isFriend: true },
+      silentcactus27: { name: 'SilentCactus27', url: '../Friends List/FriendProfiles/FriendProfile.html?user=SilentCactus27', isFriend: true },
+      velvetfalcon63: { name: 'VelvetFalcon63', url: '../Friends List/FriendProfiles/FriendProfile.html?user=VelvetFalcon63', isFriend: true }
+    };
+
+    function sendFriendRequest() {
+      const input = document.getElementById('searchBar');
+      const feedback = document.getElementById('requestFeedback');
+      const raw = input.value.trim();
+
+      if (!raw) {
+        feedback.innerHTML = '<span>Enter a username first.</span>';
+        feedback.classList.add('visible');
+        input.focus();
+        return;
+      }
+
+      const match = KNOWN_USERS[raw.toLowerCase()];
+
+      if (match && match.isFriend) {
+        feedback.innerHTML = `
+          <span>You are already friends with ${match.name}.</span>
+          <a href="${match.url}" class="feedback-profile-link">View Profile &rarr;</a>
+        `;
+      } else if (match) {
+        feedback.innerHTML = `
+          <span>Friend request sent to ${match.name}.</span>
+          <a href="${match.url}" class="feedback-profile-link">View Profile &rarr;</a>
+        `;
+      } else {
+        feedback.textContent = `Friend request sent to ${raw}.`;
+      }
+
+      feedback.classList.add('visible');
+      input.value = '';
+    }
+
+    document.getElementById('searchBar').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendFriendRequest();
+    });
+  </script>
 </body>
 </html>
