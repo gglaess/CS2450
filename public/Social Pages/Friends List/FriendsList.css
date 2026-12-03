@@ -20,9 +20,12 @@
     border-left: 0px;
     border-top: 0px;
     border-bottom: 0px;
-    max-width: 100px;
+    width: 100px;
+    height: 100px;
     display: table-cell;
     float: left;
+    object-fit: cover;
+    object-position: center;
 }
 
 .view-profile-btn {
