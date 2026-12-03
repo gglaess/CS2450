@@ -1,86 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suggest A Friend</title>
-    <link href="..\..\main-style.css" rel="stylesheet" >
-    <link href="suggestAFriend.css" rel="stylesheet" >
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="suggestAFriend.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggest A Friend</title>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css" />
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="suggestAFriend.css" />
 </head>
-
 <body>
-    <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../Social-HomePage.html'">&larr; Back to Social</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
         <h1 id="title">Suggest A Friend</h1>
-        <a href="..\Social-HomePage.html">
-            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
-        </a>
-    </header>
-    
-    <section id="selectArea">
-        <!-- icon to fill space -->
-        <section id="pfpFeedback" >
-            <img src="..\Icons\defaultPerson.png" alt="" class="profilePicture" id="pfp1">
-            <img src="..\Icons\arrowRight.png" alt="">
-            <img src="..\Icons\DefaultPerson.png" alt="" class="profilePicture" id="pfp2">
-        </section>
-        <br>
-        <p>Suggest
-            <select name="" id="user1" onchange="changePFP(1)">
-                <option value="" disabled selected>Select a Friend</option>
-                <option value="CosmicOtter90">CosmicOtter90</option>
-                <option value="CrispyToast71">CrispyToast71</option>
-                <option value="FrostPanda18">FrostPanda18</option>
-                <option value="LunarViper99">LunarViper99</option>
-                <option value="SilentCactus27">SilentCactus27</option>
-                <option value="VelvetFalcon63">VelvetFalcon63</option>
-            </select>
-            as a friend to
-            <select name="" id="user2" onchange="changePFP(2)">
-                <option value="" disabled selected>Select a Friend</option>
-                <option value="CosmicOtter90">CosmicOtter90</option>
-                <option value="CrispyToast71">CrispyToast71</option>
-                <option value="FrostPanda18">FrostPanda18</option>
-                <option value="LunarViper99">LunarViper99</option>
-                <option value="SilentCactus27">SilentCactus27</option>
-                <option value="VelvetFalcon63">VelvetFalcon63</option>
-            </select>
-        </p>
-        
-        <br>
-        <br>
+      </div>
+    </div>
 
-        <button id="submit" onclick="editConfirmationText();">Submit</button>
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
 
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../Social-HomePage.html'" title="Back to Social">
+      &larr;<br>SOCIAL
+    </button>
+  </aside>
+
+  <main class="suggest-wrapper">
+    <section id="selectArea" class="cartridge-panel">
+      <!-- Avatar Pairing Preview -->
+      <div id="pfpFeedback">
+        <div class="pfp-slot">
+          <div class="pfp-frame" id="pfpFrame1">
+            <span class="pfp-placeholder" aria-hidden="true">?</span>
+            <img src="" alt="Suggested friend avatar" class="profilePicture" id="pfp1" />
+          </div>
+          <span id="labelUser1" class="pfp-caption">Friend 1</span>
+        </div>
+
+        <div class="arrow-bridge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M4 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+
+        <div class="pfp-slot">
+          <div class="pfp-frame" id="pfpFrame2">
+            <span class="pfp-placeholder" aria-hidden="true">?</span>
+            <img src="" alt="Recipient friend avatar" class="profilePicture" id="pfp2" />
+          </div>
+          <span id="labelUser2" class="pfp-caption">Friend 2</span>
+        </div>
+      </div>
+
+      <!-- Sentence Builder Controls -->
+      <div class="suggest-sentence">
+        <span>Suggest</span>
+        <select id="user1" onchange="handleUserChange(1)">
+          <option value="" disabled selected>Select a Friend</option>
+          <option value="CosmicOtter90">CosmicOtter90</option>
+          <option value="CrispyToast71">CrispyToast71</option>
+          <option value="FrostPanda18">FrostPanda18</option>
+          <option value="LunarViper99">LunarViper99</option>
+          <option value="SilentCactus27">SilentCactus27</option>
+          <option value="VelvetFalcon63">VelvetFalcon63</option>
+        </select>
+        <span>as a friend to</span>
+        <select id="user2" onchange="handleUserChange(2)">
+          <option value="" disabled selected>Select a Friend</option>
+          <option value="CosmicOtter90">CosmicOtter90</option>
+          <option value="CrispyToast71">CrispyToast71</option>
+          <option value="FrostPanda18">FrostPanda18</option>
+          <option value="LunarViper99">LunarViper99</option>
+          <option value="SilentCactus27">SilentCactus27</option>
+          <option value="VelvetFalcon63">VelvetFalcon63</option>
+        </select>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" id="submit" class="primary-action-btn" onclick="editConfirmationText()">Submit</button>
+      </div>
     </section>
-    <!-- ChatGPT: create blured background -->
-    <div id="blurBackground"></div>
-    
-    <section id="suggestConfirm" class="popup">
+  </main>
 
-        <h1>Confirm Suggestion</h1>
-        <hr><br>
-        <p>Send a suggestion that user <strong><span id="username1">(username1)</span></strong> should be a friend of <strong><span id="username2">(username2)</span></strong>?</p>
-        <br>
-        <button id="leftButton" onclick="suggestConfirmation()">Cancel</button>
-        <button id="rightButton" onclick="submitFeedbackToggle();suggestConfirmation();">Suggest</button>
-    </section>
+  <!-- Blurred Backdrop -->
+  <div id="blurBackground" onclick="closeAllPopups()"></div>
 
-    <section id="suggestFeedback" class="popup">
-        <h1>Suggestion Successfully Sent!</h1>
-        <br>
-        <button onclick="submitFeedbackToggle()">Done</button>
-    </section>
+  <!-- Confirm Modal -->
+  <section id="suggestConfirm" class="popup" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Confirm Suggestion</h2>
+    <p>Send a suggestion that user <strong><span id="username1">(username1)</span></strong> should be a friend of <strong><span id="username2">(username2)</span></strong>?</p>
+    <div class="popup-actions">
+      <button type="button" id="leftButton" onclick="suggestConfirmation()">Cancel</button>
+      <button type="button" id="rightButton" class="primary-action-btn" onclick="confirmSuggestion()">Suggest</button>
+    </div>
+  </section>
 
+  <!-- Feedback Modal -->
+  <section id="suggestFeedback" class="popup" role="dialog" aria-modal="true">
+    <h2>Suggestion Successfully Sent!</h2>
+    <div class="popup-actions">
+      <button type="button" class="primary-action-btn" onclick="submitFeedbackToggle()">Done</button>
+    </div>
+  </section>
 
-    <footer>
-        <a href="..\../home-page.html">Plaza</a> 
-        <a href="../Social-HomePage.html">Social</a>
-        <a href="..\..\Messages/MessagesPage.html">Messages</a>
-        <a href="..\..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="suggestAFriend.js"></script>
 </body>
-
 </html>
