@@ -546,22 +546,30 @@ main.vertical-stack {
   color: var(--ink);
 }
 
-/* Mid Row: Genre Tag on Left + Active Crowd Silhouettes in the Open Space */
+/* Mid Row: Left-aligned Genre + Count Column + Centered Crowd Silhouettes */
 .card-mid-row {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 194px;
+  justify-content: flex-start;
+  gap: 20px;
+  min-height: 156px;
   padding: 4px 0;
+}
+
+.card-left-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 170px;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .card-badge-row {
   display: flex;
   align-items: flex-start;
-  align-self: flex-start;
-  margin-top: 2px;
-  transform: translateY(2px);
   flex-shrink: 0;
 }
 
@@ -577,33 +585,13 @@ main.vertical-stack {
   white-space: nowrap;
 }
 
-.crowd-clusters {
-  position: absolute;
-  top: 136px;
-  right: 26px;
-  z-index: 4;
-  display: flex;
-  align-items: flex-end;
-  gap: 20px;
-}
-
-.crowd-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  opacity: 0.72;
-  transition: opacity 0.2s ease;
-}
-
-.crowd-group.is-focused {
-  opacity: 1;
-}
-
 .crowd-stat {
+  width: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  text-align: left;
   line-height: 1;
 }
 
@@ -613,13 +601,10 @@ main.vertical-stack {
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ink);
   margin-bottom: 6px;
   white-space: nowrap;
-}
-
-.crowd-group.is-focused .crowd-tag {
-  color: var(--ink);
+  text-align: left;
 }
 
 .crowd-num {
@@ -630,6 +615,7 @@ main.vertical-stack {
   line-height: 0.92;
   font-variant-numeric: tabular-nums;
   display: inline-block;
+  text-align: left;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -638,9 +624,12 @@ main.vertical-stack {
 }
 
 .crowd-visual {
+  flex: 1;
   display: flex;
   align-items: flex-end;
-  flex-shrink: 0;
+  justify-content: center;
+  min-width: 0;
+  padding-top: 12px;
 }
 
 /* Crisp Vector Crowd SVG (Doubled to 136px height with sharp vector edges) */
@@ -1183,8 +1172,11 @@ footer a:hover::after {
     min-height: auto;
   }
 
-  .crowd-clusters {
-    position: static;
+  .card-left-meta {
+    width: auto;
+  }
+
+  .crowd-visual {
     justify-content: flex-start;
   }
 }

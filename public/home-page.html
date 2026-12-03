@@ -720,22 +720,21 @@
                 <div class="game-title">${game.name}</div>
               </div>
 
-              <div class="card-mid-row">
-                <div class="card-badge-row">
-                  <span class="game-genre">${game.genre}</span>
+              <div class="card-mid-row" aria-label="${crowdAriaLabel}">
+                <div class="card-left-meta">
+                  <div class="card-badge-row">
+                    <span class="game-genre">${game.genre}</span>
+                  </div>
+
+                  <div class="crowd-stat">
+                    <span class="crowd-tag mode-swap-target">${crowdLabel}</span>
+                    <span class="crowd-num" data-num="${count}">${String(count).padStart(2, '0')}</span>
+                  </div>
                 </div>
 
-                <!-- Dynamic Crowd Cluster (Friends OR Global based on active toggle) -->
-                <div class="crowd-clusters" aria-label="${crowdAriaLabel}">
-                  <div class="crowd-group is-focused">
-                    <div class="crowd-stat">
-                      <span class="crowd-tag mode-swap-target">${crowdLabel}</span>
-                      <span class="crowd-num" data-num="${count}">${String(count).padStart(2, '0')}</span>
-                    </div>
-                    <div class="crowd-visual mode-swap-target">
-                      ${buildCrowdSvg(count, false)}
-                    </div>
-                  </div>
+                <!-- Centered Crowd Silhouettes -->
+                <div class="crowd-visual mode-swap-target">
+                  ${buildCrowdSvg(count, false)}
                 </div>
               </div>
 
@@ -817,9 +816,9 @@
         const stagger = Math.min(idx * 35, 180);
 
         // 1. Update crowd cluster figures & numbers
-        const crowdClusters = card.querySelector('.crowd-clusters');
-        if (crowdClusters) {
-          crowdClusters.setAttribute(
+        const midRow = card.querySelector('.card-mid-row');
+        if (midRow) {
+          midRow.setAttribute(
             'aria-label',
             showAll ? `${game.all} global players` : `${game.friends} active friends`
           );
@@ -840,7 +839,7 @@
 
         // 2. Update right-hand player roster & status labels
         const slotStatusEl = card.querySelector('.slot-status');
-        animateTextSwap(slotStatusEl, showAll ? 'Global Servers' : 'Squad Feed', stagger);
+        animateTextSwap(slotStatusEl, showAll ? 'Global Servers' : 'Your Squad', stagger);
 
         const rightCountEl = card.querySelector('.count');
         animateCounter(rightCountEl, count, n => `${n} online`, 420);
