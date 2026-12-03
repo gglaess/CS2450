@@ -3,53 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Dashboard</title>
-  <link rel="stylesheet" href="../main-style.css" />
+  <title>Game Dashboard // Plaza</title>
+  <link rel="stylesheet" href="../main-style-new.css" />
+  <link rel="stylesheet" href="GameHubMenu.css" />
 </head>
 <body>
 
-  <header>
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
     <div class="left-controls">
       <button onclick="window.location.href='../home-page.html'">&larr; Back to Plaza</button>
-      <div>
-        <strong id="gameTitle" class="dashboard-game-title">Loading...</strong>
-        <span id="gameGenre" class="dashboard-game-genre"></span>
+      <div class="hub-title-group">
+        <span class="plaza-badge">TSC</span>
+        <div class="hub-heading-stack">
+          <h1 id="gameTitle" class="dashboard-game-title">Loading...</h1>
+          <span id="gameGenre" class="dashboard-game-genre"></span>
+        </div>
       </div>
     </div>
 
     <div class="right-controls">
-      <span id="onlineCount">0 online</span>
+      <div class="online-pill">
+        <span id="onlineCount">0 online</span>
+      </div>
     </div>
   </header>
 
-  <div class="dashboard-container">
-    <!-- Left Column: Who is Playing -->
-    <aside class="panel">
-      <div class="panel-title">
-        <span>Player Lobbies</span>
-        <span id="playerSubCount" class="panel-sub"></span>
-      </div>
-      <div id="playerList"></div>
-    </aside>
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
 
-    <!-- Right Column: Reddit-style Discussions -->
-    <section class="panel">
-      <div class="panel-title">
-        <span>Game Discussions</span>
-        <span class="panel-sub">Hot &bull; New</span>
-      </div>
+    <div class="hud-divider"></div>
 
-      <!-- Create Post -->
-      <div class="new-post-box">
-        <input type="text" id="postTitleInput" placeholder="Post title (e.g., Looking for 1 more for ranked...)" />
-        <textarea id="postBodyInput" rows="2" placeholder="Share tips, clips, or LFG details..."></textarea>
-        <button onclick="createPost()">Post Discussion</button>
-      </div>
+    <button class="hud-action-btn" onclick="window.location.href='../home-page.html'" title="Back to Plaza">
+      &larr;<br>PLAZA
+    </button>
+  </aside>
 
-      <!-- Posts Feed -->
-      <div id="feed"></div>
-    </section>
-  </div>
+  <main class="dashboard-wrapper">
+    <div class="dashboard-container">
+      <!-- Left Column: Who is Playing -->
+      <aside class="panel">
+        <div class="panel-title">
+          <span>Player Lobbies</span>
+          <span id="playerSubCount" class="panel-sub"></span>
+        </div>
+        <div id="playerList"></div>
+      </aside>
+
+      <!-- Right Column: Community Discussions -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Game Discussions</span>
+          <span class="panel-sub">Hot &bull; New</span>
+        </div>
+
+        <!-- Create Post -->
+        <div class="new-post-box">
+          <input type="text" id="postTitleInput" placeholder="Post title (e.g., Looking for 1 more for ranked...)" />
+          <textarea id="postBodyInput" rows="2" placeholder="Share tips, clips, or LFG details..."></textarea>
+          <div class="new-post-actions">
+            <button type="button" class="primary-action-btn" onclick="createPost()">Post Discussion</button>
+          </div>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="feed"></div>
+      </section>
+    </div>
+  </main>
 
   <footer>
     <a href="../home-page.html"><strong>Plaza</strong></a>
@@ -59,21 +81,164 @@
   </footer>
 
   <script>
+    // Scroll HUD Toggle
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      document.body.classList.toggle('scrolled', scrollY > 75);
+    }
+
+    window.addEventListener('scroll', () => updateHeaderSwap(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => updateHeaderSwap(window.scrollY));
+    updateHeaderSwap(window.scrollY);
+
     const tags = [
       'SwiftBadger42',
       'LunarViper99',
       'CrispyToast71',
       'FrostPanda18',
-      'TurboWalrus84',
+      'NeonGecko84',
       'VelvetFalcon63',
       'SilentCactus27',
-      'NeonWombat55',
+      'PixelWombat51',
       'RogueTurnip12',
       'CosmicOtter90'
     ];
 
-    // Tailored data per game (matches the exact friend counts & tags from the Plaza)
+    // Unified Game Database (Supports Plaza IDs & Legacy IDs)
     const gamesDB = {
+      'nebula-drifters': {
+        name: 'Nebula Drifters',
+        genre: 'Sci-Fi Racing',
+        friends: 3,
+        all: 248,
+        activities: ['Orion Circuit • Lap 3', 'Time Trial Qualifier', 'Custom Hover-Rig Garage', 'Ranked Drift Queue'],
+        posts: [
+          {
+            id: 1001,
+            author: 'CosmicOtter90',
+            time: '35m ago',
+            title: 'Best thruster tuning for zero-G hairpins on Sector 9?',
+            body: 'Running twin ion dampers right now—super fast on straights but sliding wide out of Turn 4.',
+            votes: 24,
+            userVoted: 0,
+            comments: [
+              { author: 'SwiftBadger42', text: 'Drop rear stabilizer by 2 clicks and feather boost before the apex.' }
+            ]
+          },
+          {
+            id: 1002,
+            author: 'RogueTurnip12',
+            time: '3h ago',
+            title: 'Hosting a 12-player private Grand Prix lobby tonight',
+            body: 'No collisions, stock class only. Drop your tag if you want an invite.',
+            votes: 17,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      },
+      'voxel-kingdoms': {
+        name: 'Voxel Kingdoms',
+        genre: 'Sandbox RPG',
+        friends: 2,
+        all: 512,
+        activities: ['Obsidian Citadel Raid', 'Sky-Islands Survival', 'Guild Forge & Market', 'Dungeon Delve • Floor 12'],
+        posts: [
+          {
+            id: 1003,
+            author: 'IronMoose37',
+            time: '1h ago',
+            title: 'Finished the automated mithril smelter at West Keep!',
+            body: 'Public chest room is open by the portal gate—help yourselves to ingots before raid night.',
+            votes: 43,
+            userVoted: 0,
+            comments: [
+              { author: 'PixelWombat51', text: 'Absolute lifesaver, needed gear repairs before the boss run.' }
+            ]
+          }
+        ]
+      },
+      'cyber-clash': {
+        name: 'Cyber Clash',
+        genre: 'Arena Battler',
+        friends: 4,
+        all: 389,
+        activities: ['Ranked 3v3 • Match Point', 'Cyber-Deck Loadouts', 'Neon Dojo Scrims', 'In Lobby'],
+        posts: [
+          {
+            id: 1004,
+            author: 'LunarViper99',
+            time: '50m ago',
+            title: 'LF1 Support / Controller for Diamond ranked push',
+            body: 'We have Entry and Bruiser locked in. Mic preferred, chill comms.',
+            votes: 14,
+            userVoted: 0,
+            comments: [
+              { author: 'RogueTurnip12', text: 'I main Pulse Medic—inviting now!' }
+            ]
+          }
+        ]
+      },
+      'neon-strikers': {
+        name: 'Neon Strikers',
+        genre: 'Arcade Sports',
+        friends: 2,
+        all: 174,
+        activities: ['Overtime • 3-3', '3v3 Pro Cup', 'Training Arena', 'Clubhouse Lobby'],
+        posts: [
+          {
+            id: 1005,
+            author: 'NeonGecko84',
+            time: '2h ago',
+            title: 'Cleanest wall-pass redirect I have hit all season',
+            body: 'Banked it off the upper laser rail right at the buzzer to force OT.',
+            votes: 29,
+            userVoted: 0,
+            comments: []
+          }
+        ]
+      },
+      'shadow-protocol': {
+        name: 'Shadow Protocol',
+        genre: 'Tactical Stealth',
+        friends: 3,
+        all: 205,
+        activities: ['Blackout Vault • Ghost Run', 'Loadout Briefing', 'Co-op Extraction', 'In Lobby'],
+        posts: [
+          {
+            id: 1006,
+            author: 'FrostFerret08',
+            time: '1h ago',
+            title: 'Need 1 stealth specialist for no-alarm Vault Heist',
+            body: 'EMP disrupters and thermal optics ready—going for the clean extraction bonus.',
+            votes: 21,
+            userVoted: 0,
+            comments: [
+              { author: 'LunarViper99', text: 'Count me in, I have the Level 4 keycard.' }
+            ]
+          }
+        ]
+      },
+      'aether-chronicles': {
+        name: 'Aether Chronicles',
+        genre: 'Co-op Adventure',
+        friends: 2,
+        all: 310,
+        activities: ['Sunken Astral Temple', 'Airship Dock #03', 'World Boss: Leviathan', 'Crafting Camp'],
+        posts: [
+          {
+            id: 1007,
+            author: 'PixelWombat51',
+            time: '4h ago',
+            title: 'Secret rune puzzle solution in the Astral Temple',
+            body: 'Light the North, West, then South braziers in that order to unlock the hidden relic chest.',
+            votes: 52,
+            userVoted: 0,
+            comments: [
+              { author: 'FrostPanda18', text: 'Worked first try! Dropped an epic windstaff.' }
+            ]
+          }
+        ]
+      },
       gta: {
         name: 'GTA VI',
         genre: 'Action-Adventure',
@@ -92,16 +257,6 @@
             comments: [
               { author: 'SilentCactus27', text: 'I am on right now, invite me!' }
             ]
-          },
-          {
-            id: 102,
-            author: 'CosmicOtter90',
-            time: '4h ago',
-            title: 'Fastest sports car after the Day 1 patch?',
-            body: 'Tested the Banshee GTS vs the new Pegassi—anyone got lap times yet?',
-            votes: 34,
-            userVoted: 0,
-            comments: []
           }
         ]
       },
@@ -206,7 +361,6 @@
       }
     };
 
-    // Fallback generator if user adds a library game (Overwatch 2, CS2, etc.)
     const fallbackNames = {
       ow2: { name: 'Overwatch 2', genre: 'Hero Shooter', friends: 4, all: 37 },
       cs2: { name: 'Counter-Strike 2', genre: 'Tactical FPS', friends: 2, all: 61 },
@@ -215,7 +369,7 @@
     };
 
     const params = new URLSearchParams(window.location.search);
-    const gameId = params.get('id') || 'gta';
+    const gameId = params.get('id') || 'nebula-drifters';
 
     const currentGame = gamesDB[gameId] || {
       ...(fallbackNames[gameId] || { name: 'Game Hub', genre: 'Multiplayer', friends: 2, all: 20 }),
@@ -236,12 +390,10 @@
 
     let posts = currentGame.posts;
 
-    // Generates the exact same friends shown on the Plaza card, plus extra online players
     function buildRoster() {
       const roster = [];
       const friendCount = currentGame.friends;
 
-      // 1. Exact friends from home-page.html formula
       for (let i = 0; i < friendCount; i++) {
         const tag = tags[(i * 3 + friendCount) % tags.length];
         roster.push({
@@ -252,7 +404,6 @@
         });
       }
 
-      // 2. Fill remaining spots with non-friend players online
       for (let i = 0; i < tags.length && roster.length < 6; i++) {
         const tag = tags[(i + friendCount) % tags.length];
         if (!roster.some(p => p.tag === tag)) {
@@ -268,24 +419,26 @@
     }
 
     function initDashboard() {
-      document.title = `${currentGame.name} - Dashboard`;
+      document.title = `${currentGame.name} // Dashboard`;
       document.getElementById('gameTitle').innerText = currentGame.name;
       document.getElementById('gameGenre').innerText = currentGame.genre;
       document.getElementById('onlineCount').innerText = `${currentGame.all} online (${currentGame.friends} friends)`;
-      document.getElementById('playerSubCount').innerText = `${currentGame.all} total`;
+      document.getElementById('playerSubCount').innerText = `${currentGame.all} TOTAL`;
 
       const roster = buildRoster();
       const playerList = document.getElementById('playerList');
       playerList.innerHTML = roster.map(p => `
         <div class="player-row">
-          <div>
-            <div>
+          <div class="player-info">
+            <div class="player-name-row">
               <strong>${p.tag}</strong>
               ${p.isFriend ? '<span class="badge-friend">Friend</span>' : ''}
             </div>
             <div class="player-status">${p.activity}</div>
           </div>
-          ${p.joinable ? `<button onclick="window.location.href='Lobbies/lobbies.html?id=${gameId}'">View</button>` : `<span class="status-full">Full</span>`}
+          ${p.joinable
+            ? `<button type="button" class="join-lobby-btn" onclick="window.location.href='Lobbies/lobbies.html?id=${encodeURIComponent(gameId)}'">View</button>`
+            : `<span class="status-full">Full</span>`}
         </div>
       `).join('');
 
@@ -295,31 +448,31 @@
     function renderPosts() {
       const feed = document.getElementById('feed');
       feed.innerHTML = posts.map(post => `
-        <div class="post-card">
+        <article class="post-card">
           <div class="vote-col">
-            <button class="vote-btn ${post.userVoted === 1 ? 'voted' : ''}" onclick="vote(${post.id}, 1)">▲</button>
-            <span>${post.votes}</span>
-            <button class="vote-btn ${post.userVoted === -1 ? 'voted' : ''}" onclick="vote(${post.id}, -1)">▼</button>
+            <button type="button" class="vote-btn ${post.userVoted === 1 ? 'voted' : ''}" onclick="vote(${post.id}, 1)" aria-label="Upvote">&#9650;</button>
+            <span class="vote-score">${post.votes}</span>
+            <button type="button" class="vote-btn ${post.userVoted === -1 ? 'voted' : ''}" onclick="vote(${post.id}, -1)" aria-label="Downvote">&#9660;</button>
           </div>
           <div class="post-content">
             <div class="post-meta">Posted by <strong>${post.author}</strong> &bull; ${post.time}</div>
-            <div class="post-title">${post.title}</div>
-            <div class="post-body">${post.body}</div>
-            <div class="post-actions" onclick="toggleComments(${post.id})">
-              💬 ${post.comments.length} Comments
-            </div>
+            <h3 class="post-title">${post.title}</h3>
+            ${post.body ? `<p class="post-body">${post.body}</p>` : ''}
+            <button type="button" class="post-actions-btn" onclick="toggleComments(${post.id})">
+              ${post.comments.length} ${post.comments.length === 1 ? 'Comment' : 'Comments'}
+            </button>
 
             <div class="comments-section" id="comments-${post.id}">
               ${post.comments.map(c => `
                 <div class="comment-item"><strong>${c.author}:</strong> ${c.text}</div>
               `).join('')}
               <div class="comment-form">
-                <input type="text" id="comment-input-${post.id}" placeholder="Write a reply..." />
-                <button onclick="addComment(${post.id})">Reply</button>
+                <input type="text" id="comment-input-${post.id}" placeholder="Write a reply..." onkeydown="if(event.key==='Enter') addComment(${post.id})" />
+                <button type="button" onclick="addComment(${post.id})">Reply</button>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       `).join('');
     }
 
@@ -346,7 +499,7 @@
       if (!text) return;
 
       const post = posts.find(p => p.id === postId);
-      post.comments.push({ author: 'User 1', text });
+      post.comments.push({ author: 'HappyDragon22', text });
       renderPosts();
       document.getElementById(`comments-${postId}`).classList.add('open');
     }
@@ -357,11 +510,14 @@
       const title = titleInput.value.trim();
       const body = bodyInput.value.trim();
 
-      if (!title) return;
+      if (!title) {
+        titleInput.focus();
+        return;
+      }
 
       posts.unshift({
         id: Date.now(),
-        author: 'User 1',
+        author: 'HappyDragon22',
         time: 'Just now',
         title,
         body: body || '',
