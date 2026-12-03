@@ -552,7 +552,7 @@ main.vertical-stack {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: 92px;
+  min-height: 194px;
   padding: 4px 0;
 }
 
@@ -561,7 +561,7 @@ main.vertical-stack {
   align-items: flex-start;
   align-self: flex-start;
   margin-top: 2px;
-  transform: translateY(-10px);
+  transform: translateY(2px);
   flex-shrink: 0;
 }
 
@@ -579,18 +579,18 @@ main.vertical-stack {
 
 .crowd-clusters {
   position: absolute;
-  top: 102px;
-  right: 30px;
+  top: 136px;
+  right: 26px;
   z-index: 4;
   display: flex;
   align-items: flex-end;
-  gap: 14px;
+  gap: 20px;
 }
 
 .crowd-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   opacity: 0.72;
   transition: opacity 0.2s ease;
 }
@@ -609,12 +609,13 @@ main.vertical-stack {
 
 .crowd-tag {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
+  font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-bottom: 3px;
+  margin-bottom: 6px;
+  white-space: nowrap;
 }
 
 .crowd-group.is-focused .crowd-tag {
@@ -622,7 +623,7 @@ main.vertical-stack {
 }
 
 .crowd-num {
-  font-size: 26px;
+  font-size: 52px;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -642,10 +643,10 @@ main.vertical-stack {
   flex-shrink: 0;
 }
 
-/* Crisp Vector Crowd SVG (No CSS transform scaling so edges stay razor sharp) */
+/* Crisp Vector Crowd SVG (Doubled to 136px height with sharp vector edges) */
 .crowd-svg {
   display: block;
-  height: 68px;
+  height: 136px;
   width: auto;
   overflow: visible;
   shape-rendering: geometricPrecision;
@@ -1179,9 +1180,11 @@ footer a:hover::after {
 
   .card-mid-row {
     flex-wrap: wrap;
+    min-height: auto;
   }
 
   .crowd-clusters {
+    position: static;
     justify-content: flex-start;
   }
 }
