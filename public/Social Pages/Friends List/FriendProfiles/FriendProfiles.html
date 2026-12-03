@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friend Profile // Plaza</title>
+  <link rel="stylesheet" href="../../../main-style-new.css" />
+  <link rel="stylesheet" href="FriendProfiles.css" />
+</head>
+<body>
+
+  <!-- Primary Top Header -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../FriendsList.html'">&larr; Back to Friends List</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
+        <h1 id="headerUsername">Profile</h1>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../FriendsList.html'" title="Back to Friends List">
+      &larr;<br>FRIENDS
+    </button>
+  </aside>
+
+  <main class="profile-wrapper">
+    <!-- Top Identity Cartridge -->
+    <section class="profile-hero-card">
+      <div class="profile-identity">
+        <img id="profilePfp" src="../../icons/pfps/SeaOtter.jpg" alt="Profile picture" class="profile-pfp" />
+        <div class="profile-meta">
+          <h2 id="username">CosmicOtter90</h2>
+          <div class="profile-stats">
+            <div class="stat-box">
+              <span class="stat-label">Friends</span>
+              <span class="stat-value" id="friendNumb">15</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Followers</span>
+              <span class="stat-value" id="followNumb">20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions Menu -->
+      <div class="moreButton">
+        <button type="button" onclick="moreOptions()" class="dropbtn">
+          More... <span aria-hidden="true">&#9662;</span>
+        </button>
+        <div id="myDropdown" class="moreContent">
+          <button type="button" class="friended" id="SFRButton" onclick="unfriend()">Unfriend</button>
+          <button type="button" id="followButton" onclick="followToggle()">Follow</button>
+          <hr />
+          <button type="button" id="muteButton" onclick="muteToggle()">Mute</button>
+          <button type="button" id="blockButton" onclick="blockToggle()">Block</button>
+          <button type="button" class="danger-menu-item" onclick="openReportModal()">Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorite Games Cartridge -->
+    <section class="lowerBox">
+      <div class="section-header-row">
+        <h2>Favorite Games</h2>
+        <span class="section-count" id="favGamesCount">2 TITLES</span>
+      </div>
+      <div class="games-grid" id="favGamesGrid"></div>
+    </section>
+
+    <!-- Recent Games Cartridge -->
+    <section class="lowerBox">
+      <div class="section-header-row">
+        <h2>Recent Games</h2>
+        <span class="section-count" id="recentGamesCount">2 TITLES</span>
+      </div>
+      <div class="games-grid" id="recentGamesGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../../home-page.html">Plaza</a>
+    <a href="../../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <!-- Modal Backdrop -->
+  <div id="blurBackground" onclick="closeAllPopups()"></div>
+
+  <!-- Report Modal -->
+  <section id="reportPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <h2 id="reportTitle">Report <span id="reportTargetName">User</span></h2>
+    <p>Please select why you are reporting them:</p>
+    <select id="reportOptions">
+      <option value="photo">Inappropriate / Offensive Photo</option>
+      <option value="name">Inappropriate / Offensive Name</option>
+      <option value="hate">Hate Speech</option>
+      <option value="other">Other</option>
+    </select>
+    <textarea placeholder="More Information (optional)" id="reportBox" rows="3"></textarea>
+    <div class="popup-actions">
+      <button type="button" id="reportCancel" onclick="closeAllPopups()">Cancel</button>
+      <button type="button" id="reportConfirm" class="danger-action-btn" onclick="submitReport()">Report</button>
+    </div>
+  </section>
+
+  <!-- Report Feedback Modal -->
+  <section id="reportFeedback" class="popup" role="dialog" aria-modal="true">
+    <h2>Report Successfully Sent</h2>
+    <p>Your report for <strong><span id="reportedConfirmName">this user</span></strong> has been submitted for review.</p>
+    <div class="popup-actions">
+      <button type="button" class="primary-action-btn" onclick="closeAllPopups()">Done</button>
+    </div>
+  </section>
+
+  <script src="../../Recent Users/userProfiles.js"></script>
+</body>
+</html>

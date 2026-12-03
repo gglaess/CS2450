@@ -1,79 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Friends List</title>
-    <link href="..\..\main-style.css" rel="stylesheet" >
-    <link href="FriendsList.css" rel="stylesheet" >
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends List</title>
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="FriendsList.css" />
 </head>
 <body>
-    <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../Social-HomePage.html'">&larr; Back to Social</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
         <h1 id="title">Friends List</h1>
-        <a href="..\Social-HomePage.html">
-            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
-        </a>
-    </header>
+      </div>
+    </div>
 
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../Social-HomePage.html'" title="Back to Social">
+      &larr;<br>SOCIAL
+    </button>
+  </aside>
+
+  <main class="friends-wrapper">
     <section id="friendsList">
-
-        <div class="friend">
-            <img src="..\icons\pfps\SeaOtter.jpg" alt="" class="PFP">
-            <p>CosmicOtter90</p>
-            <a href="FriendProfiles/CosmicOtter90.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="CO">
+            <img src="../icons/pfps/SeaOtter.jpg" alt="CosmicOtter90 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">CosmicOtter90</p>
         </div>
+        <a href="FriendProfiles/FriendProfiles.html?user=CosmicOtter90" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
 
-        <div class="friend">
-            <img src="..\icons\pfps\toast.jpg" alt="" class="PFP">
-            <p>CrispyToast71</p>
-            <a href="FriendProfiles/CrispyToast71.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="CT">
+            <img src="../icons/pfps/toast.jpg" alt="CrispyToast71 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">CrispyToast71</p>
         </div>
+        <a href="FriendProfiles/FriendProfiles.html?user=CrispyToast71" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
 
-        <div class="friend">
-            <img src="..\icons\pfps\pandasPFP.png" alt="" class="PFP">
-            <p>FrostPanda18</p>
-            <a href="FriendProfiles/FrostPanda18.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="FP">
+            <img src="../icons/pfps/pandasPFP.png" alt="FrostPanda18 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">FrostPanda18</p>
         </div>
+        <a href="FriendProfiles/FriendProfiles.html?user=FrostPanda18" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
 
-        <div class="friend">
-            <img src="..\icons\pfps\viper.jpg" alt="" class="PFP">
-            <p>LunarViper99</p>
-            <a href="FriendProfiles/LunarViper99.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="LV">
+            <img src="../icons/pfps/viper.jpg" alt="LunarViper99 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">LunarViper99</p>
         </div>
+        <a href="FriendProfiles/FriendProfiles.html?user=LunarViper99" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
 
-        <div class="friend">
-            <img src="..\icons\pfps\cactus.png" alt="" class="PFP">
-            <p>SilentCactus27</p>
-            <a href="FriendProfiles/SilentCactus27.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="SC">
+            <img src="../icons/pfps/cactus.png" alt="SilentCactus27 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">SilentCactus27</p>
         </div>
+        <a href="FriendProfiles/FriendProfiles.html?user=SilentCactus27" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
 
-        <div class="friend">
-            <img src="..\icons\pfps\falcon.jpg" alt="" class="PFP">
-            <p>VelvetFalcon63</p>
-            <a href="FriendProfiles/VelvetFalcon63.html">
-                <button type = "button" class="view-profile-btn">View Profile</button>
-            </a>
+      <div class="friend">
+        <div class="friend-left">
+          <div class="pfp-box" data-initials="VF">
+            <img src="../icons/pfps/falcon.jpg" alt="VelvetFalcon63 profile picture" class="PFP" onerror="this.style.display='none'" />
+          </div>
+          <p class="friend-name">VelvetFalcon63</p>
         </div>
-
-        
-
+        <a href="FriendProfiles/FriendProfiles.html?user=VelvetFalcon63" class="profile-link">
+          <button type="button" class="view-profile-btn">View Profile</button>
+        </a>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <a href="..\../home-page.html">Plaza</a> 
-        <a href="../Social-HomePage.html">Social</a>
-        <a href="..\..\Messages/MessagesPage.html">Messages</a>
-        <a href="..\..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script>
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      document.body.classList.toggle('scrolled', scrollY > 75);
+    }
+
+    window.addEventListener('scroll', () => updateHeaderSwap(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => updateHeaderSwap(window.scrollY));
+    updateHeaderSwap(window.scrollY);
+  </script>
 </body>
 </html>
