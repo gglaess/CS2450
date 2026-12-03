@@ -1,162 +1,389 @@
-/* temp borders for troubbleshooting grid layout */
-/* general layout for all profiles */
-.Profile{
-    display: grid;
-    grid-template-columns: 40vw 40vw;
-    grid-template-rows: 30vh 5vh 65vh;
-    padding: 10px;
-    margin: 10px;
-    /* border-style: solid;
-    border-color: blue; */
-    justify-content: center;
+/* User Profile Styles (Recent Users) */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
 }
 
-
-.Profile .tL img{
-    display: flex;
-    max-width: 30vh;
-    max-height: 30vh;
-    border-style: solid;
-    justify-content: center;
-    object-fit: cover;
-    object-position: center;
+.subpage-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.tL{
-    display: flex;
-    justify-content: center;
-    /* border-style: solid; */
+.subpage-title-group h1 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 
-.tR{
-    display: grid;
-    grid-template-columns: 25% 25% 25% 25%;
-    grid-template-rows: 30% 20% 10% 40%;
-    justify-items: center;
-    align-items: center;
+.profile-wrapper {
+  max-width: 720px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-#username{
-    grid-column: 1/5;
-    /* border-style: solid; */
-    font-size: 30px;
-}
-.friendCount{
-    grid-column: 1/3;
-    /* border-style: solid; */
-    font-size: 20px;
-}
-.followerCount{
-    grid-column: 3/5;
-    /* border-style: solid; */
-    font-size: 20px;
+/* Top Identity Cartridge */
+.profile-hero-card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 26px 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
 }
 
-#moreArrow{
-    transform: rotate(90deg);
-    max-width: 10px;
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
 }
-/* Credit: https://www.w3schools.com/howto/howto_js_dropdown.asp */
-.dropbtn {
-    border-style: solid;
-    padding: 10px;
-    font-size: 15px;
-    cursor: pointer;
+
+.profile-pfp {
+  width: 104px;
+  height: 104px;
+  min-width: 104px;
+  margin: 0;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: var(--surface-alt);
 }
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+#username {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: var(--bg-canvas);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+}
+
+.stat-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.stat-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* More... Dropdown Menu */
 .moreButton {
-    grid-column: 2/4;
-    position: relative;
-    display: inline-block;
+  position: relative;
+  flex-shrink: 0;
 }
+
+.dropbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
 .moreContent {
-    display: none;
-    position: absolute;
-    background-color: #f1f1f1;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
-}
-.moreContent a {
-    color: black;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 196px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0px var(--ink);
+  z-index: 40;
+  flex-direction: column;
 }
 
-
-
-.popup { /* credit to Google Gemini for "how to make a popup that doesnt move everything else"  */
-    position: fixed; /* Removes from document flow, relative to screen */
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* Centers the element */
-    z-index: 1000; /* Ensures it sits on top of other content */
-    
-    /* Basic styling */
-    background: white;
-    padding: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    border-style: solid;
-    display: none;
-}/* gemini end */
-#reportOptions{
-    width: 200px;
-}
-#reportBox{
-    box-sizing: border-box;
-    width: 200px;
-    height: 50px;
-    text-align: left;
-    vertical-align: top;
-    resize: none;
-    padding: 5px;
-}
-#reportCancel{
-    float: left;
-}
-#reportConfirm{
-    float: right;
-}
-#reportFeedback{
-    text-align: center;
+.moreContent.show {
+  display: flex;
 }
 
-#blurBackground { /* chatgpt for how to blur*/
-    display: none;
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
+.moreContent button {
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  transform: none;
+}
 
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+.moreContent button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: none;
+  box-shadow: none;
+}
 
-    z-index: 999;
+.moreContent button.danger-menu-item:hover {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.moreContent hr {
+  border: none;
+  border-top: 2px solid var(--ink);
+  margin: 0;
+}
+
+/* Favorite & Recent Games Cartridges */
+.lowerBox {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lowerBox h2 {
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  padding-bottom: 12px;
+  border-bottom: 2.5px solid var(--ink);
+  margin: 0;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.gameImg {
+  aspect-ratio: 16 / 10;
+  background: var(--surface-alt);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.gameImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Blurred Backdrop & Neo-Brutalist Modals */
+#blurBackground {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(39, 39, 42, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 90;
 }
 
 #blurBackground.show {
-    display: block;
-}
-/* gpt end */
-
-.lowerBox{
-    /* border-style: solid; */
-    grid-row: 3/4;
-    text-align: center;
-    display: grid;
-    grid-template-columns: 50% 50%;
-    grid-template-rows: 10% 60%;
-    padding: 15px;
-}
-.lowerBox h2{
-    grid-column: 1/4;
-}
-.gameImg{
-    border-style: solid;
-    align-content: center;
-    margin: 5px;
+  display: block;
 }
 
-/* toggle for showing/hiding; placed low for priority */
-.show {display:block;}
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100% - 32px));
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 14px 14px 0px var(--ink);
+  padding: 26px 28px;
+  z-index: 100;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup h2 {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  padding-bottom: 12px;
+  border-bottom: 2.5px solid var(--ink);
+  margin: 0;
+}
+
+.popup p {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.popup select,
+.popup textarea {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+
+.popup select:focus,
+.popup textarea:focus {
+  background: var(--paper);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.popup textarea {
+  resize: vertical;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.primary-action-btn {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0px var(--ink-muted);
+}
+
+.primary-action-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.danger-action-btn {
+  background: #b91c1c;
+  color: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.danger-action-btn:hover {
+  background: #991b1b;
+  color: #ffffff;
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+/* Responsive HUD Clearance */
+@media (max-width: 1280px) {
+  body.scrolled .profile-wrapper {
+    padding-left: 118px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .profile-hero-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .profile-identity {
+    gap: 16px;
+  }
+
+  .profile-pfp {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+  }
+
+  .moreButton {
+    align-self: flex-end;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .profile-wrapper {
+    padding-left: 102px;
+    padding-right: 16px;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}

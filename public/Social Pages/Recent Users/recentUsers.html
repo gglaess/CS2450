@@ -1,92 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recent Users</title>
-    <link href="..\..\main-style.css" rel="stylesheet" >
-    <link href="recentUsers.css" rel="stylesheet" >
-    <link href="UserProfiles.css" rel="stylesheet" >
-    <script src="userProfiles.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recent Users</title>
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="recentUsers.css" />
 </head>
-
 <body>
-    <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../Social-HomePage.html'">&larr; Back to Social</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
         <h1 id="title">Recent Users</h1>
-        <a href="..\Social-HomePage.html">
-            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
-        </a>
-    </header>
-    
-    <div class="user">
-
-        <img src="..\icons\pfps\turnippfp.png" alt="" class="PFP">
-        
-        <p>RogueTurnip12</p>
-
-
-        <div class = "user-actions"></div>
-        
-            <a href="UserProfile1.html">
-                <button type = "button" class="view-profile-btn" data-username="RogueTurnip12">View Profile</button>
-            </a>
-            
-            <!-- TODO: Add more confirmation/features to the report function -->
-            <button type = "button" class="report-user-btn" data-username="RogueTurnip12" onclick="reportPopupToggle(); return false">Report User</button>
-            
-        </div>
-    </div>
-    
-    <div class="user">
-        <img src="..\icons\pfps\badger.webp" alt="" class="PFP">
-        <p>SwiftBadger42</p>
-
-        <div class = "user-actions"></div>
-
-            <a href="UserProfile2.html">
-                <button type = "button" class="view-profile-btn" data-username="SwiftBadger42">View Profile</button>
-            </a>
-
-            <button type = "button" class="report-user-btn" data-username="SwiftBadger42" onclick="reportPopupToggle(); return false">Report User</button>
-            
-        </div>
+      </div>
     </div>
 
-    <!-- Report function coppied from UserProfile1 -->
-    <!-- ChatGPT: create blured background -->
-    <div id="blurBackground"></div>
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
 
-    <!-- report field-->
-    <section id="reportPopup" class="popup" >
-        <h1>Report User</h1>
-        <hr><br>
-        <p>Please Select Why You Are Reporting Them</p>
-        <br>
-        <select name="" id="reportOptions">
-            <option value="">Inappropriate/Offensive Photo</option>
-            <option value="">Inappropriate/Offensive Name</option>
-            <option value="">Hate Speech</option>
-            <option value="">Other</option>
-        </select>
-        <br><br><hr><br>
-        <textarea type="text" placeholder="More Information (optional)" id="reportBox"></textarea>
-        <br><br>
-        <button id="reportCancel" onclick="reportPopupToggle()">Cancel</button>
-        <button id="reportConfirm" onclick="reportPopupToggle(); reportFeedbackToggle();">Report</button>
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../Social-HomePage.html'" title="Back to Social">
+      &larr;<br>SOCIAL
+    </button>
+  </aside>
+
+  <main class="recent-wrapper">
+    <section id="recentUsersList">
+      <!-- RogueTurnip12 -->
+      <div class="user">
+        <div class="user-left">
+          <img src="../icons/pfps/turnippfp.png" alt="RogueTurnip12 profile picture" class="PFP" />
+          <div class="user-info">
+            <p class="user-name">RogueTurnip12</p>
+            <span class="user-tag">Played Recently</span>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <a href="UserProfile.html?user=RogueTurnip12" class="profile-link">
+            <button type="button" class="view-profile-btn" data-username="RogueTurnip12">View Profile</button>
+          </a>
+          <button type="button" class="report-user-btn" data-username="RogueTurnip12" onclick="openReportModal('RogueTurnip12')">Report User</button>
+        </div>
+      </div>
+
+      <!-- SwiftBadger42 -->
+      <div class="user">
+        <div class="user-left">
+          <img src="../icons/pfps/badger.webp" alt="SwiftBadger42 profile picture" class="PFP" />
+          <div class="user-info">
+            <p class="user-name">SwiftBadger42</p>
+            <span class="user-tag">Played Recently</span>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <a href="UserProfile.html?user=SwiftBadger42" class="profile-link">
+            <button type="button" class="view-profile-btn" data-username="SwiftBadger42">View Profile</button>
+          </a>
+          <button type="button" class="report-user-btn" data-username="SwiftBadger42" onclick="openReportModal('SwiftBadger42')">Report User</button>
+        </div>
+      </div>
     </section>
-    <!--Report feedback window-->
-    <section id="reportFeedback" class="popup">
-        <p>Report Successfully Sent</p>
-        <br>
-        <button onclick="reportFeedbackToggle()">Done</button>
-    </section>
-    
-    <footer>
-        <a href="..\../home-page.html">Plaza</a> 
-        <a href="../Social-HomePage.html">Social</a>
-        <a href="..\..\Messages/MessagesPage.html">Messages</a>
-        <a href="..\..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+  </main>
+
+  <!-- Blurred Backdrop -->
+  <div id="blurBackground" onclick="closeAllPopups()"></div>
+
+  <!-- Report Modal -->
+  <section id="reportPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <h2 id="reportModalTitle">Report <span id="reportTargetName">User</span></h2>
+    <p>Please select why you are reporting them:</p>
+    <select id="reportOptions">
+      <option value="photo">Inappropriate / Offensive Photo</option>
+      <option value="name">Inappropriate / Offensive Name</option>
+      <option value="hate">Hate Speech</option>
+      <option value="other">Other</option>
+    </select>
+    <textarea placeholder="More Information (optional)" id="reportBox" rows="3"></textarea>
+    <div class="popup-actions">
+      <button type="button" id="reportCancel" onclick="closeAllPopups()">Cancel</button>
+      <button type="button" id="reportConfirm" class="danger-action-btn" onclick="submitReport()">Report</button>
+    </div>
+  </section>
+
+  <!-- Report Feedback Modal -->
+  <section id="reportFeedback" class="popup" role="dialog" aria-modal="true">
+    <h2>Report Successfully Sent</h2>
+    <p>Your report for <strong><span id="reportedConfirmName">this user</span></strong> has been submitted for review.</p>
+    <div class="popup-actions">
+      <button type="button" class="primary-action-btn" onclick="closeAllPopups()">Done</button>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script src="userProfiles.js"></script>
 </body>
-
 </html>
