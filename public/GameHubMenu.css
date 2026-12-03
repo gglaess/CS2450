@@ -1,0 +1,351 @@
+/* General Styles for all Game Hub Menu Pages */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Header overrides for Game Hub Menu Pages */
+.dashboard-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-game-title {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.dashboard-game-genre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+/* Main Two-Column Cartridge Container */
+.dashboard-container {
+  max-width: 1040px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Neo-Brutalist Panel Cards */
+.panel {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 2.5px solid var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.panel-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Left Column: Player Lobbies List */
+#playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.player-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.player-row:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.player-row-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player-row strong {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.badge-friend {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.player-status {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.status-full {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  border: 2px solid var(--ink);
+}
+
+/* Right Column: Create Discussion Box */
+.new-post-box {
+  background: var(--surface-alt);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.new-post-box input,
+.new-post-box textarea,
+.comment-form input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.new-post-box input:focus,
+.new-post-box textarea:focus,
+.comment-form input:focus {
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.new-post-box textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.new-post-box button {
+  align-self: flex-end;
+}
+
+/* Discussion Feed & Post Cards */
+#feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+}
+
+.vote-col {
+  background: var(--surface-alt);
+  border-right: 2.5px solid var(--ink);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  box-shadow: 2px 2px 0px var(--ink);
+}
+
+.vote-btn.voted {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.post-content {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.post-meta strong {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.post-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.post-body {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.post-actions {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.post-actions svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.post-actions:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Collapsible Comments Section */
+.comments-section {
+  display: none;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--ink);
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comments-section.open {
+  display: flex;
+}
+
+.comment-item {
+  padding: 10px 12px;
+  background: var(--bg-canvas);
+  border-left: 3px solid var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.comment-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Give the dashboard columns clearance from both left & right vertical HUDs when scrolled */
+@media (max-width: 1280px) {
+  body.scrolled .dashboard-container {
+    padding-left: 108px;
+    padding-right: 108px;
+  }
+}
+
+/* Responsive Stacking */
+@media (max-width: 860px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .dashboard-container {
+    padding-left: 92px;
+    padding-right: 92px;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}

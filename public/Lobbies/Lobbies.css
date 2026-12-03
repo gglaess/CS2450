@@ -1,0 +1,232 @@
+/* Lobby page styles */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.lobby-container {
+  max-width: 840px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Top Cartridge Header Block */
+.lobby-intro {
+  background: var(--surface-alt);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lobby-intro h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.lobby-intro-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lobby-genre-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.lobby-intro p {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Main Roster Panel */
+.lobby-panel {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lobby-panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2.5px solid var(--ink);
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.lobby-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Player Rows */
+#lobbyPlayers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lobby-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.lobby-player:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.player-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.player-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.player-status {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.friend-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Footer Join / Leave Action Bar */
+.lobby-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.join-lobby-btn {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  font-size: 13px;
+  box-shadow: 4px 4px 0px var(--ink-muted);
+}
+
+.join-lobby-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.leave-lobby-btn {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.leave-lobby-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+/* Compact status label inside Left Vertical HUD */
+.hud-status-value {
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Give the lobby container clearance from the left vertical HUD when scrolled */
+@media (max-width: 1120px) {
+  body.scrolled .lobby-container {
+    padding-left: 118px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .lobby-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .lobby-container {
+    padding-left: 102px;
+    padding-right: 16px;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}
