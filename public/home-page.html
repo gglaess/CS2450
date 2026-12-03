@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basic Game Plaza</title>
+  <title>GAME PLAZA // STACK</title>
+  <!-- Lenis Base CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css" />
   <link rel="stylesheet" href="main-style.css" />
 </head>
 <body>
 
-  <header>
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
     <div class="left-controls">
-      <strong>Welcome, User 1!</strong>
-      <button class="customize-btn" onclick="enterEditMode()">Customize Game Plaza</button>
+      <span class="plaza-badge">TSC</span>
+      <strong>Welcome, Penelope!</strong>
     </div>
 
     <div class="right-controls">
-      <button class="done-btn" onclick="exitEditMode()">Done</button>
-      <span id="onlineText">13 online</span>
+      <div class="online-pill">
+        <span id="onlineText">13 online</span>
+      </div>
       <div class="toggle" onclick="toggleMode()">
         <span id="optFriends" class="active">Friends</span>
         <span id="optAll">All Players</span>
@@ -24,18 +28,65 @@
     </div>
   </header>
 
-  <main id="grid"></main>
+  <!-- Compact Left Vertical Info Bar (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" id="verticalHud" aria-label="Compact Status Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <div class="hud-online" title="Players Online">
+      <span id="hudOnlineCount">13</span>
+      <span class="hud-sub">ONLINE</span>
+    </div>
+
+    <div class="hud-divider"></div>
+
+    <div class="hud-toggle" onclick="toggleMode()" title="Switch Friend / All Feed">
+      <span id="hudOptFriends" class="active">FRIEND</span>
+      <span id="hudOptAll">ALL</span>
+    </div>
+  </aside>
+
+  <!-- Compact Right Vertical Shelf Bar (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-right" id="verticalShelfHud" aria-label="Compact Shelf Controls">
+    <div class="hud-online" title="Games Selected">
+      <span id="hudDeckCount">06</span>
+      <span class="hud-sub">TITLES</span>
+    </div>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn hud-customize-btn" onclick="enterEditMode()" title="Customize Game Plaza">
+      EDIT<br>GAMES
+    </button>
+    <button class="hud-action-btn hud-done-btn" onclick="exitEditMode()" title="Finish Customizing">
+      DONE
+    </button>
+  </aside>
+
+  <section class="hub-wrapper">
+    <div class="marquee-strip">
+      <span id="deckCounter">06 TITLES LOADED</span>
+      <div class="marquee-actions">
+        <button class="customize-btn" onclick="enterEditMode()">Edit Games</button>
+        <button class="done-btn" onclick="exitEditMode()">Done</button>
+      </div>
+    </div>
+
+    <main class="vertical-stack" id="grid"></main>
+  </section>
 
   <div class="modal-bg" id="modal" onclick="closeModal()">
-    <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal" onclick="event.stopPropagation()" data-lenis-prevent>
       <div class="modal-header">
-        <strong>Add Game</strong>
+        <strong>Add Game to Plaza</strong>
         <button onclick="closeModal()">X</button>
       </div>
       <div id="libraryList"></div>
     </div>
   </div>
 
+  <!-- Persistent Bottom Dock -->
   <footer>
     <span><strong>Plaza</strong></span>
     <a href="Social Pages/Social-HomePage.html">Social</a>
@@ -43,10 +94,21 @@
     <a href="Settings/SettingsPage.html">Settings</a>
   </footer>
 
+  <!-- Lenis Smooth Scroll Library -->
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+
   <script>
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.08,
+      smoothWheel: true,
+      wheelMultiplier: 1.05
+    });
+
     let showAll = false;
     let isEditing = false;
     let draggedIndex = null;
+    let horizontalLenisInstances = [];
 
     const tags = [
       'SwiftBadger42',
@@ -61,37 +123,307 @@
       'CosmicOtter90'
     ];
 
+    const gameLogos = {
+      gta: '<img src="icons/gta6.png" alt="GTA VI" />',
+      madden: '<img src="icons/madden.png" alt="Madden NFL 27" />',
+      apex: '<img src="icons/apex_black.png" alt="Apex Legends" />',
+      mc: '<img src="icons/minecraft.png" alt="Minecraft" />',
+      lol: '<img src="icons/lol.png" alt="League of Legends" />',
+      zel: '<img src="icons/cod.png" alt="CoD: MW4" />',
+      ow2: '<img src="icons/overwatch_whiteandorange.png" alt="Overwatch 2" />',
+      cs2: '<img src="icons/cs2_orange_back_white_txt.png" alt="Counter-Strike 2" />',
+      fn: '<img src="icons/fortnite.png" alt="Fortnite" />',
+      dl2: '<img src="icons/nba2k.png" alt="NBA 2K27" />'
+    };
+
     let activeGames = [
-      { id: 'gta', name: 'GTA VI', genre: 'Action-Adventure', friends: 3, all: 42 },
-      { id: 'madden', name: 'Madden NFL 27', genre: 'Sports', friends: 2, all: 28 },
-      { id: 'apex', name: 'Apex Legends', genre: 'Battle Royale', friends: 3, all: 54 },
-      { id: 'mc', name: 'Minecraft', genre: 'Sandbox', friends: 2, all: 31 },
-      { id: 'lol', name: 'League of Legends', genre: 'MOBA', friends: 1, all: 49 },
-      { id: 'zel', name: 'CoD: MW4', genre: 'FPS', friends: 2, all: 23 }
+      {
+        id: 'gta',
+        name: 'GTA VI',
+        genre: 'Action-Adventure',
+        friends: 3,
+        all: 42,
+        stats: [
+          { label: 'Last Played', value: '2h ago' },
+          { label: 'Time Played', value: '148.5 hrs' },
+          { label: 'Achievements', value: '41 / 55 (75%)' },
+          { label: 'Completion', value: '84.2%' },
+          { label: 'Crew Rank', value: 'Lvl 68' }
+        ]
+      },
+      {
+        id: 'madden',
+        name: 'Madden NFL 27',
+        genre: 'Sports',
+        friends: 2,
+        all: 28,
+        stats: [
+          { label: 'Last Played', value: 'Yesterday' },
+          { label: 'Time Played', value: '64.0 hrs' },
+          { label: 'Achievements', value: '22 / 40 (55%)' },
+          { label: 'H2H Record', value: '34W - 12L' },
+          { label: 'MUT OVR', value: '94 OVR' }
+        ]
+      },
+      {
+        id: 'apex',
+        name: 'Apex Legends',
+        genre: 'Battle Royale',
+        friends: 3,
+        all: 54,
+        stats: [
+          { label: 'Last Played', value: '45m ago' },
+          { label: 'Time Played', value: '512.8 hrs' },
+          { label: 'Achievements', value: '12 / 12 (100%)' },
+          { label: 'Ranked Tier', value: 'Diamond II' },
+          { label: 'Season K/D', value: '2.14' }
+        ]
+      },
+      {
+        id: 'mc',
+        name: 'Minecraft',
+        genre: 'Sandbox',
+        friends: 2,
+        all: 31,
+        stats: [
+          { label: 'Last Played', value: '3d ago' },
+          { label: 'Time Played', value: '320.4 hrs' },
+          { label: 'Achievements', value: '96 / 122 (79%)' },
+          { label: 'Active Realm', value: 'Day 412' },
+          { label: 'Biomes Found', value: '48 / 53' }
+        ]
+      },
+      {
+        id: 'lol',
+        name: 'League of Legends',
+        genre: 'MOBA',
+        friends: 1,
+        all: 49,
+        stats: [
+          { label: 'Last Played', value: '4d ago' },
+          { label: 'Time Played', value: '890.0 hrs' },
+          { label: 'Challenges', value: 'Master Tier' },
+          { label: 'Solo/Duo', value: 'Emerald IV' },
+          { label: 'Main Role', value: 'Mid / ADC' }
+        ]
+      },
+      {
+        id: 'zel',
+        name: 'CoD: MW4',
+        genre: 'FPS',
+        friends: 2,
+        all: 23,
+        stats: [
+          { label: 'Last Played', value: '1d ago' },
+          { label: 'Time Played', value: '112.2 hrs' },
+          { label: 'Achievements', value: '33 / 45 (73%)' },
+          { label: 'Prestige', value: 'Prestige 4' },
+          { label: 'Camo Grind', value: '28 / 36 Gold' }
+        ]
+      }
     ];
 
     const library = [
       ...activeGames,
-      { id: 'ow2', name: 'Overwatch 2', genre: 'Hero Shooter', friends: 4, all: 37 },
-      { id: 'cs2', name: 'Counter-Strike 2', genre: 'Tactical FPS', friends: 2, all: 61 },
-      { id: 'fn', name: 'Fortnite', genre: 'Battle Royale', friends: 5, all: 88 },
-      { id: 'dl2', name: 'NBA 2K27', genre: 'Sports', friends: 1, all: 19 }
+      {
+        id: 'ow2',
+        name: 'Overwatch 2',
+        genre: 'Hero Shooter',
+        friends: 4,
+        all: 37,
+        stats: [
+          { label: 'Last Played', value: '5d ago' },
+          { label: 'Time Played', value: '215.6 hrs' },
+          { label: 'Achievements', value: '68 / 110 (62%)' },
+          { label: 'Comp Rank', value: 'Plat 1' }
+        ]
+      },
+      {
+        id: 'cs2',
+        name: 'Counter-Strike 2',
+        genre: 'Tactical FPS',
+        friends: 2,
+        all: 61,
+        stats: [
+          { label: 'Last Played', value: '6d ago' },
+          { label: 'Time Played', value: '430.1 hrs' },
+          { label: 'Premier Rating', value: '14,850' },
+          { label: 'Headshot %', value: '54.2%' }
+        ]
+      },
+      {
+        id: 'fn',
+        name: 'Fortnite',
+        genre: 'Battle Royale',
+        friends: 5,
+        all: 88,
+        stats: [
+          { label: 'Last Played', value: '1w ago' },
+          { label: 'Time Played', value: '276.0 hrs' },
+          { label: 'Battle Pass', value: 'Lvl 142' },
+          { label: 'Crown Wins', value: '19' }
+        ]
+      },
+      {
+        id: 'dl2',
+        name: 'NBA 2K27',
+        genre: 'Sports',
+        friends: 1,
+        all: 19,
+        stats: [
+          { label: 'Last Played', value: '2w ago' },
+          { label: 'Time Played', value: '88.4 hrs' },
+          { label: 'Achievements', value: '19 / 50 (38%)' },
+          { label: 'MyPLAYER', value: '91 OVR PG' }
+        ]
+      }
     ];
 
     function getPlayersText(count) {
-      const shown = Math.min(count, 4);
+      const shown = Math.min(count, 5);
       const list = [];
       for (let i = 0; i < shown; i++) {
         list.push(tags[(i * 3 + count) % tags.length]);
       }
-      if (count > 4) list.push(`+${count - 4}`);
+      if (count > 5) list.push(`+${count - 5} more`);
       return list.join(', ');
+    }
+
+    // Crossfade Top Header & Marquee <-> Left & Right Vertical HUDs on Scroll
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      const shouldSwap = scrollY > 90;
+      document.body.classList.toggle('scrolled', shouldSwap);
+    }
+
+    // Lenis Scroll-Linked 3D Perspective Tilt on Vertical Cards
+    function updateScroll3D() {
+      if (isEditing) return;
+      const cards = document.querySelectorAll('.vertical-stack .card');
+      const vh = window.innerHeight;
+      const viewportCenter = vh * 0.48;
+
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const distRatio = (cardCenter - viewportCenter) / vh;
+        const clamped = Math.max(-1, Math.min(1, distRatio));
+
+        const rotateX = -clamped * 7.5;
+        const scale = 1 - Math.abs(clamped) * 0.045;
+        const translateY = clamped * -12;
+
+        card.style.transform = `perspective(1400px) translateY(${translateY.toFixed(1)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      });
+    }
+
+    lenis.on('scroll', ({ scroll }) => {
+      updateHeaderSwap(scroll);
+      updateScroll3D();
+    });
+
+    window.addEventListener('resize', () => {
+      updateHeaderSwap(window.scrollY);
+      updateScroll3D();
+    });
+
+    // Initialize Horizontal Lenis Smooth Scroll + Arrow Hint
+    function initHorizontalCarousels() {
+      horizontalLenisInstances.forEach(item => {
+        if (item.rafId) cancelAnimationFrame(item.rafId);
+        item.instance.destroy();
+      });
+      horizontalLenisInstances = [];
+
+      const shells = document.querySelectorAll('.stats-carousel-shell');
+      shells.forEach(shell => {
+        const viewport = shell.querySelector('.stats-carousel-viewport');
+        const track = shell.querySelector('.stats-carousel-track');
+        const arrowBtn = shell.querySelector('.stats-scroll-arrow');
+        if (!viewport || !track) return;
+
+        const hLenis = new Lenis({
+          wrapper: viewport,
+          content: track,
+          orientation: 'horizontal',
+          gestureOrientation: 'horizontal',
+          lerp: 0.1,
+          smoothWheel: true,
+          wheelMultiplier: 1.1
+        });
+
+        function checkScrollEnd() {
+          const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+          const isAtEnd = maxScroll <= 2 || viewport.scrollLeft >= maxScroll - 6;
+          shell.classList.toggle('at-end', isAtEnd);
+        }
+
+        checkScrollEnd();
+        hLenis.on('scroll', checkScrollEnd);
+        viewport.addEventListener('scroll', checkScrollEnd, { passive: true });
+
+        if (arrowBtn) {
+          arrowBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            hLenis.scrollTo(hLenis.targetScroll + 170);
+          });
+        }
+
+        let isPointerDown = false;
+        let startX = 0;
+        let startScroll = 0;
+
+        shell.addEventListener('pointerdown', e => {
+          if (e.target.closest('.stats-scroll-arrow')) return;
+          isPointerDown = true;
+          startX = e.clientX;
+          startScroll = hLenis.targetScroll;
+        });
+
+        window.addEventListener('pointermove', e => {
+          if (!isPointerDown) return;
+          const dx = e.clientX - startX;
+          hLenis.scrollTo(startScroll - dx * 1.4, { immediate: false });
+        });
+
+        window.addEventListener('pointerup', () => {
+          isPointerDown = false;
+        });
+
+        // Prevent dragging/clicking the carousel from triggering the parent card's openGame()
+        shell.addEventListener('click', e => {
+          e.stopPropagation();
+        });
+
+        let rafId;
+        function raf(time) {
+          hLenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        }
+        rafId = requestAnimationFrame(raf);
+
+        horizontalLenisInstances.push({ instance: hLenis, rafId });
+      });
     }
 
     function render() {
       const grid = document.getElementById('grid');
+
       grid.innerHTML = activeGames.map((game, i) => {
         const count = showAll ? game.all : game.friends;
+        const logoContent = gameLogos[game.id] || '';
+        const statsList = game.stats || [
+          { label: 'Last Played', value: 'Recently' },
+          { label: 'Time Played', value: '12.0 hrs' },
+          { label: 'Achievements', value: '10 / 40 (25%)' }
+        ];
+
+        const statsHtml = statsList.map(stat => `
+          <div class="stat-chip">
+            <span class="stat-chip-label">${stat.label}</span>
+            <span class="stat-chip-value">${stat.value}</span>
+          </div>
+        `).join('');
+
         return `
           <div class="card"
                onclick="openGame('${game.id}')"
@@ -101,22 +433,74 @@
                ondrop="drop(event, ${i})"
                ondragend="dragEnd(event)">
             <button class="remove-btn" onclick="removeGame(event, ${i})">−</button>
-            <div class="card-top">
-              <div>
+
+            <div class="cartridge-left">
+              <div class="card-brand-lockup">
+                <div class="game-logo" data-game-id="${game.id}">${logoContent}</div>
                 <div class="game-title">${game.name}</div>
-                <div class="game-genre">${game.genre}</div>
               </div>
-              <span class="count">${count} online</span>
+
+              <div class="card-badge-row">
+                <span class="game-genre">${game.genre}</span>
+              </div>
+
+              <div class="stats-carousel-shell" data-lenis-prevent title="Scroll or drag horizontally for gamer stats">
+                <div class="stats-carousel-viewport">
+                  <div class="stats-carousel-track">
+                    ${statsHtml}
+                  </div>
+                </div>
+                <span class="stats-scroll-arrow" aria-label="Scroll stats right">→</span>
+              </div>
             </div>
-            <div class="players">${getPlayersText(count)}</div>
+
+            <div class="cartridge-right">
+              <div class="right-top-bar">
+                <span class="slot-status">${showAll ? 'Global Servers' : 'Squad Feed'}</span>
+                <span class="count">${count} online</span>
+              </div>
+
+              <div class="roster-block">
+                <span class="players-label">${showAll ? 'Active Lobby Players' : 'Friends In-Game Right Now'}</span>
+                <div class="players">${getPlayersText(count)}</div>
+              </div>
+
+              <div class="card-footer-cta">
+                <span>${isEditing ? 'Drag Card Up or Down to Reorder' : 'Launch Game Hub'}</span>
+                <span>${isEditing ? '⇅' : '→'}</span>
+              </div>
+            </div>
           </div>
         `;
-      }).join('') + `<div class="add-card" onclick="openModal()">+ Add Game</div>`;
+      }).join('') + `
+        <div class="add-card" onclick="openModal()">
+          <div class="add-card-icon">+</div>
+          <strong style="font-size: 18px; text-transform: uppercase;">+ Add Game</strong>
+          <span style="font-size: 13px; color: var(--ink-muted);">Add a new game to your plaza!</span>
+        </div>
+      `;
+
+      const formattedCount = String(activeGames.length).padStart(2, '0');
+      document.getElementById('deckCounter').innerText = `${formattedCount} GAMES SELECTED`;
+      document.getElementById('hudDeckCount').innerText = formattedCount;
 
       const total = activeGames.reduce((sum, g) => sum + (showAll ? g.all : g.friends), 0);
+
+      // Sync both Top Header & Vertical HUD
       document.getElementById('onlineText').innerText = `${total} online`;
+      document.getElementById('hudOnlineCount').innerText = total;
+
       document.getElementById('optFriends').classList.toggle('active', !showAll);
       document.getElementById('optAll').classList.toggle('active', showAll);
+      document.getElementById('hudOptFriends').classList.toggle('active', !showAll);
+      document.getElementById('hudOptAll').classList.toggle('active', showAll);
+
+      initHorizontalCarousels();
+
+      requestAnimationFrame(() => {
+        updateHeaderSwap(window.scrollY);
+        updateScroll3D();
+      });
     }
 
     function enterEditMode() {
@@ -168,17 +552,22 @@
       list.innerHTML = unadded.length
         ? unadded.map(g => `
             <div class="library-item" onclick="addGame('${g.id}')">
-              <span>${g.name}</span>
-              <span>+ Add</span>
+              <div class="library-item-left">
+                <div class="game-logo" data-game-id="${g.id}">${gameLogos[g.id] || ''}</div>
+                <span>${g.name}</span>
+              </div>
+              <span>+ ADD</span>
             </div>
           `).join('')
-        : '<p class="all-games-added">All games added.</p>';
+        : '<p class="all-games-added">ALL GAMES SELECTED.</p>';
 
       document.getElementById('modal').classList.add('open');
+      lenis.stop();
     }
 
     function closeModal() {
       document.getElementById('modal').classList.remove('open');
+      lenis.start();
     }
 
     function addGame(id) {
@@ -201,7 +590,10 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && isEditing) exitEditMode();
+      if (e.key === 'Escape') {
+        if (document.getElementById('modal').classList.contains('open')) closeModal();
+        if (isEditing) exitEditMode();
+      }
     });
 
     render();
