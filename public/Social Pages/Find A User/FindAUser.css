@@ -15,6 +15,7 @@ footer{
 #filterChoice, #matchmakeChoice{
     width: 20%;
 }
+
 #filter{
     display: grid;
     grid-template-columns: auto auto auto auto; 
@@ -51,6 +52,6 @@ footer{
 #matchmake{
     gap: 70%;
 }
-.hidden{
+#filter.hidden, #matchmake.hidden{
     display: none;
 }
