@@ -1,19 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="..\main-style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages // Plaza</title>
+  <link rel="stylesheet" href="../main-style-new.css" />
+  <link rel="stylesheet" href="MessagesPage.css" />
 </head>
 <body>
-    <p>Messages Page</p>
 
-    <footer>
-        <a href="..\home-page.html">Plaza</a>
-        <a href="..\Social Pages/Social-HomePage.html">Social</a>
-        <span><strong>Messages</strong></span>
-        <a href="..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../home-page.html'">&larr; Back to Plaza</button>
+      <div class="messages-title-group">
+        <span class="plaza-badge">TSC</span>
+        <h1 id="title">Messages</h1>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../home-page.html'" title="Back to Plaza">
+      &larr;<br>PLAZA
+    </button>
+  </aside>
+
+  <main class="messages-wrapper">
+    <section class="messages-shell">
+      <!-- Left Thread List -->
+      <aside class="threads-pane" aria-label="Conversations">
+        <div class="pane-header">
+          <h2>Chats</h2>
+          <span class="pane-badge" id="threadCount">3</span>
+        </div>
+
+        <div class="thread-list" id="threadList">
+          <button type="button" class="thread-item active" data-user="CosmicOtter90" onclick="selectThread('CosmicOtter90')">
+            <img src="../Social Pages/icons/pfps/SeaOtter.jpg" alt="CosmicOtter90" class="thread-pfp" />
+            <div class="thread-meta">
+              <div class="thread-top">
+                <span class="thread-name">CosmicOtter90</span>
+                <span class="thread-time">2m</span>
+              </div>
+              <p class="thread-preview">Down for Nebula Drifters?</p>
+            </div>
+          </button>
+
+          <button type="button" class="thread-item" data-user="LunarViper99" onclick="selectThread('LunarViper99')">
+            <img src="../Social Pages/icons/pfps/viper.jpg" alt="LunarViper99" class="thread-pfp" />
+            <div class="thread-meta">
+              <div class="thread-top">
+                <span class="thread-name">LunarViper99</span>
+                <span class="thread-time">18m</span>
+              </div>
+              <p class="thread-preview">GG on that last Cyber Clash round</p>
+            </div>
+          </button>
+
+          <button type="button" class="thread-item" data-user="FrostPanda18" onclick="selectThread('FrostPanda18')">
+            <img src="../Social Pages/icons/pfps/pandasPFP.png" alt="FrostPanda18" class="thread-pfp" />
+            <div class="thread-meta">
+              <div class="thread-top">
+                <span class="thread-name">FrostPanda18</span>
+                <span class="thread-time">1h</span>
+              </div>
+              <p class="thread-preview">Lobby #04 is open if you're free</p>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Active Conversation Pane -->
+      <section class="chat-pane" aria-label="Active Chat">
+        <div class="chat-header">
+          <div class="chat-user-info">
+            <img id="activeChatPfp" src="../Social Pages/icons/pfps/SeaOtter.jpg" alt="CosmicOtter90" class="chat-pfp" />
+            <div>
+              <h2 id="activeChatUser">CosmicOtter90</h2>
+              <span class="chat-status" id="activeChatStatus">Online &bull; Plaza</span>
+            </div>
+          </div>
+          <a id="activeProfileLink" href="../Social Pages/Friends List/FriendProfiles/FriendProfile.html?user=CosmicOtter90" class="profile-btn-link">
+            <button type="button" class="small-outline-btn">Profile &rarr;</button>
+          </a>
+        </div>
+
+        <div class="chat-feed" id="chatFeed"></div>
+
+        <form class="chat-composer" onsubmit="sendMessage(event)">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Write a message..."
+            autocomplete="off"
+          />
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- Persistent Bottom Dock -->
+  <footer>
+    <a href="../home-page.html">Plaza</a>
+    <a href="../Social Pages/Social-HomePage.html">Social</a>
+    <span><strong>Messages</strong></span>
+    <a href="../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script>
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      document.body.classList.toggle('scrolled', scrollY > 75);
+    }
+
+    window.addEventListener('scroll', () => updateHeaderSwap(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => updateHeaderSwap(window.scrollY));
+    updateHeaderSwap(window.scrollY);
+
+    const THREADS = {
+      CosmicOtter90: {
+        pfp: '../Social Pages/icons/pfps/SeaOtter.jpg',
+        status: 'Online • Nebula Drifters',
+        messages: [
+          { from: 'them', text: 'Hey! Are you hopping on tonight?', time: '7:20 PM' },
+          { from: 'me', text: 'Yeah, just wrapping up a match.', time: '7:22 PM' },
+          { from: 'them', text: 'Down for Nebula Drifters?', time: '7:23 PM' }
+        ]
+      },
+      LunarViper99: {
+        pfp: '../Social Pages/icons/pfps/viper.jpg',
+        status: 'Online • Cyber Clash',
+        messages: [
+          { from: 'them', text: 'GG on that last Cyber Clash round', time: '7:05 PM' }
+        ]
+      },
+      FrostPanda18: {
+        pfp: '../Social Pages/icons/pfps/pandasPFP.png',
+        status: 'In Lobby #04',
+        messages: [
+          { from: 'them', text: "Lobby #04 is open if you're free", time: '6:15 PM' }
+        ]
+      }
+    };
+
+    let currentUser = 'CosmicOtter90';
+
+    function renderMessages() {
+      const feed = document.getElementById('chatFeed');
+      const thread = THREADS[currentUser];
+      if (!feed || !thread) return;
+
+      feed.innerHTML = thread.messages
+        .map(msg => `
+          <div class="msg-row ${msg.from === 'me' ? 'outgoing' : 'incoming'}">
+            <div class="msg-bubble">
+              <p>${msg.text}</p>
+              <span class="msg-time">${msg.time}</span>
+            </div>
+          </div>
+        `)
+        .join('');
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function selectThread(username) {
+      if (!THREADS[username]) return;
+      currentUser = username;
+
+      document.querySelectorAll('.thread-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.user === username);
+      });
+
+      document.getElementById('activeChatUser').textContent = username;
+      document.getElementById('activeChatStatus').textContent = THREADS[username].status;
+      document.getElementById('activeChatPfp').src = THREADS[username].pfp;
+      document.getElementById('activeChatPfp').alt = username;
+      document.getElementById('activeProfileLink').href =
+        `../Social Pages/Friends List/FriendProfiles/FriendProfile.html?user=${encodeURIComponent(username)}`;
+
+      renderMessages();
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      THREADS[currentUser].messages.push({ from: 'me', text, time: now });
+
+      const activeCard = document.querySelector(`.thread-item[data-user="${currentUser}"]`);
+      if (activeCard) {
+        activeCard.querySelector('.thread-preview').textContent = text;
+        activeCard.querySelector('.thread-time').textContent = 'Now';
+      }
+
+      input.value = '';
+      renderMessages();
+    }
+
+    renderMessages();
+  </script>
 </body>
 </html>
