@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilentCactus27</title>
+    <link href="..\..\..\main-style.css" rel="stylesheet" >
+    <link rel="stylesheet" href="..\..\Recent Users\UserProfiles.css">
+    <script src="..\..\Recent Users\userProfiles.js"></script>
+</head>
+<body>
+    <header>
+        <a href=""></a> <!--here to move arrow to the right-->
+        <a href="..\FriendsList.html">
+            <img src="..\..\icons\backArrow.png" alt="Back" class="backArrow">
+        </a>
+    </header>
+    <section class="Profile">
+
+        <div class="tL">
+            <img src="..\..\icons\defaultPerson.png">
+        </div>
+
+        <div class="tR">
+            <p id="username">SilentCactus27</p>
+            <p class="friendCount">Friends</p>
+            <p class="followerCount">Followers</p>
+            <p class="friendCount" id="friendNumb">25</p>
+            <p class="followerCount" id="followNumb">25</p>
+
+            <!-- credit to https://www.w3schools.com/howto/howto_js_dropdown.asp -->
+            <div class="moreButton">
+                <button onclick="moreOptions()" class="dropbtn">
+                    More...<img id="moreArrow" src="..\..\icons\arrow.png" alt="more"> 
+                </button>
+                <div id="myDropdown" class="moreContent">
+                    <a href="" class="friended" id="SFRButton" onclick="unfriend(); return false" >Unfriend</a>
+                    <a href="" id="followButton" onclick="followToggle(); return false" >Follow</a>
+                    <hr>
+                    <a href="" id="muteButton" onclick="muteToggle(); return false">Mute</a>
+                    <a href="" id="blockButton" onclick="blockToggle(); return false">Block</a>
+                    <!-- used ChatGPT to troubleshoot why report function shows for a split second (solution is the "return false") -->
+                    <a href="" onclick="reportPopupToggle(); return false">Report</a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="lowerBox">
+            <h2>Favorite Games</h2>
+            <div class="gameImg">
+                <p>Img1</p>
+            </div>
+            <div class="gameImg">
+                <p>Img2</p>
+            </div>
+        </div>
+    
+        <div class="lowerBox">
+            <h2>Recent Games</h2>
+            <div class="gameImg">
+                <p>Img1</p>
+            </div>
+            <div class="gameImg">
+                <p>Img2</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ChatGPT: create blured background -->
+    <div id="blurBackground"></div>
+
+    <!-- report field-->
+    <section id="reportPopup" class="popup" >
+        <h1>Report User</h1>
+        <hr><br>
+        <p>Please Select Why You Are Reporting Them</p>
+        <br>
+        <select name="" id="reportOptions">
+            <option value="">Inappropriate/Offensive Photo</option>
+            <option value="">Inappropriate/Offensive Name</option>
+            <option value="">Hate Speech</option>
+            <option value="">Other</option>
+        </select>
+        <br><br><hr><br>
+        <textarea type="text" placeholder="More Information (optional)" id="reportBox"></textarea>
+        <br><br>
+        <button id="reportCancel" onclick="reportPopupToggle()">Cancel</button>
+        <button id="reportConfirm" onclick="reportPopupToggle(); reportFeedbackToggle();">Report</button>
+    </section>
+    <!--Report feedback window-->
+    <section id="reportFeedback" class="popup">
+        <p>Report Successfully Sent</p>
+        <br>
+        <button onclick="reportFeedbackToggle()">Done</button>
+    </section>
+
+</body>
+</html>
