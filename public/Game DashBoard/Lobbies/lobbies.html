@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lobby</title>
+  <link rel="stylesheet" href="../../main-style.css" />
+  <link rel="stylesheet" href="Lobbies.css" />
+</head>
+<body>
+  <header>
+    <div class="left-controls">
+      <button id="backButton">&larr; Back to Dashboard</button>
+    </div>
+
+    <div class="right-controls">
+      <span id="lobbyHeaderCount">0 / 6 Players</span>
+    </div>
+  </header>
+
+  <main class="lobby-container">
+    <section class="lobby-intro">
+      <h1 id="gameTitle">Game Lobby</h1>
+      <p><span id="gameGenre"></span> &bull; Join and start playing with other players.</p>
+    </section>
+
+    <section class="lobby-panel">
+      <div class="lobby-panel-title">
+        <span>Players in Lobby</span>
+        <span id="lobbyCount" class="lobby-count">0 / 6</span>
+      </div>
+      <div id="lobbyPlayers"></div>
+      <div class="lobby-actions">
+        <button id="joinButton" class="join-lobby-btn" onclick="joinLobby()">Join Lobby</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../home-page.html"><strong>Plaza</strong></a>
+    <a href="../../Social Pages/Social-HomePage.html">Social</a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script>
+    const lobbyData = {
+      gta: {
+        name: 'GTA VI Lobby',
+        genre: 'Action-Adventure',
+        players: [
+          { name: 'FrostPanda18', status: 'In Heist Prep • 12m', friend: true },
+          { name: 'SwiftBadger42', status: 'Vice Beach Free Roam', friend: false },
+          { name: 'TurboWalrus84', status: 'Street Race Lobby', friend: false }
+        ]
+      },
+      apex: {
+        name: 'Apex Legends',
+        genre: 'Battle Royale',
+        players: [
+          { name: 'FrostPanda18', status: 'Ranked Trios • Top 5', friend: true },
+          { name: 'CrispyToast71', status: 'Firing Range', friend: false },
+          { name: 'LunarViper99', status: 'Mixtape: Control', friend: true }
+        ]
+      },
+      madden: {
+        name: 'Madden NFL 27',
+        genre: 'Sports',
+        players: [
+          { name: 'SwiftBadger42', status: 'Online in Franchise', friend: true },
+          { name: 'VelvetFalcon63', status: 'Looking for a match', friend: false }
+        ]
+      },
+      mc: {
+        name: 'Minecraft',
+        genre: 'Sandbox',
+        players: [
+          { name: 'CrispyToast71', status: 'Building a new base', friend: true },
+          { name: 'NeonWombat55', status: 'Exploring the Nether', friend: false }
+        ]
+      },
+      lol: {
+        name: 'League of Legends',
+        genre: 'MOBA',
+        players: [
+          { name: 'LunarViper99', status: 'Ranked Solo/Duo • 22m', friend: true },
+          { name: 'SilentCactus27', status: 'Champion Select', friend: false }
+        ]
+      },
+      zel: {
+        name: 'CoD: MW4',
+        genre: 'FPS',
+        players: [
+          { name: 'TurboWalrus84', status: 'In Match', friend: true },
+          { name: 'RogueTurnip12', status: 'Ranked Queue', friend: false },
+          { name: 'CosmicOtter90', status: 'Main Menu', friend: false }
+        ]
+      }
+    };
+
+    const fallback = {
+      name: 'Game Hub',
+      genre: 'Multiplayer',
+      players: [
+        { name: 'SwiftBadger42', status: 'Looking for a group', friend: false },
+        { name: 'FrostPanda18', status: 'Online', friend: true }
+      ]
+    };
+
+    const gameId = new URLSearchParams(window.location.search).get('id') || 'gta';
+    const game = lobbyData[gameId] || fallback;
+    const capacity = 6;
+    let joined = false;
+
+    document.title = `${game.name} Lobby`;
+    document.getElementById('gameTitle').innerText = game.name;
+    document.getElementById('gameGenre').innerText = game.genre;
+    document.getElementById('backButton').onclick = () => {
+      window.location.href = `../game-dashboard.html?id=${gameId}`;
+    };
+
+    function renderLobby() {
+      const players = joined
+        ? [...game.players, { name: 'You', status: 'Ready to play', friend: false }]
+        : game.players;
+      const countText = `${players.length} / ${capacity}`;
+
+      document.getElementById('lobbyCount').innerText = countText;
+      document.getElementById('lobbyHeaderCount').innerText = `${countText} Players`;
+      document.getElementById('joinButton').innerText = joined ? 'Leave Lobby' : 'Join Lobby';
+      document.getElementById('joinButton').classList.toggle('leave-lobby-btn', joined);
+      document.getElementById('lobbyPlayers').innerHTML = players.map(player => `
+        <div class="lobby-player">
+          <span class="player-dot" aria-hidden="true"></span>
+          <div class="player-details">
+            <div class="player-name">
+              ${player.name}
+              ${player.friend ? '<span class="friend-badge">Friend</span>' : ''}
+            </div>
+            <div class="player-status">${player.status}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function joinLobby() {
+      joined = !joined;
+      renderLobby();
+    }
+
+    renderLobby();
+  </script>
+</body>
+</html>

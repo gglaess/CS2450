@@ -285,7 +285,7 @@
             </div>
             <div class="player-status">${p.activity}</div>
           </div>
-          ${p.joinable ? `<button onclick="alert('Invite sent to ${p.tag}!')">Join</button>` : `<span class="status-full">Full</span>`}
+          ${p.joinable ? `<button onclick="window.location.href='Lobbies/lobbies.html?id=${gameId}'">View</button>` : `<span class="status-full">Full</span>`}
         </div>
       `).join('');
 
