@@ -1,49 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find A User</title>
-    <link href="..\..\main-style.css" rel="stylesheet" >
-    <link href="FindAUser.css" rel="stylesheet" >
-    <script src="findAUser.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find A User</title>
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css" />
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="FindAUser.css" />
 </head>
 <body>
-    <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../Social-HomePage.html'">&larr; Back to Social</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">TSC</span>
         <h1 id="title">Find A User</h1>
-        <a href="..\Social-HomePage.html">
-            <img src="..\icons\backArrow.png" alt="Back" class="backArrow">
-        </a>
-    </header>
+      </div>
+    </div>
 
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../Social-HomePage.html'" title="Back to Social">
+      &larr;<br>SOCIAL
+    </button>
+  </aside>
+
+  <main class="find-user-wrapper">
+    <!-- Mode Selector Tabs -->
     <section id="choices">
-        <button id="filterChoice" onclick="filterShow()">Filter</button>
-        <button id="matchmakeChoice" onclick="matchmakeShow()">Matchmake</button>
+      <button type="button" id="filterChoice" class="mode-btn active" onclick="filterShow()">Filter</button>
+      <button type="button" id="matchmakeChoice" class="mode-btn" onclick="matchmakeShow()">Matchmake</button>
     </section>
 
-    <section id="filter" class="popupbox hidden">
-        <p>Select Traits</p>
-        <button id="comp">Competitive</button>
-        <button id="cas">Casual</button>
-        <button>Talkative</button>
-        <button>Quiet</button>
-        <button>Energetic</button>
-        <button>Calm</button>
-        <br>
-        <button id="filteredSearch">Search</button>
+    <!-- Filter Panel -->
+    <section id="filter" class="cartridge-panel">
+      <div class="panel-header">
+        <h2>Select Traits</h2>
+        <span id="selectedTraitCount" class="panel-sub">0 selected</span>
+      </div>
+
+      <div class="traits-grid">
+        <button type="button" id="comp" class="trait-btn" onclick="toggleTrait(this)">Competitive</button>
+        <button type="button" id="cas" class="trait-btn" onclick="toggleTrait(this)">Casual</button>
+        <button type="button" class="trait-btn" onclick="toggleTrait(this)">Talkative</button>
+        <button type="button" class="trait-btn" onclick="toggleTrait(this)">Quiet</button>
+        <button type="button" class="trait-btn" onclick="toggleTrait(this)">Energetic</button>
+        <button type="button" class="trait-btn" onclick="toggleTrait(this)">Calm</button>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" id="filteredSearch" class="primary-action-btn" onclick="runFilteredSearch()">Search</button>
+      </div>
+
+      <div id="filterResults" class="results-list"></div>
     </section>
 
-    <section id="matchmake" class="popupbox hidden">
-        <h1>Find a User Based on Your Profile</h1>
-        <div id="loadingGif" class="hideImg"><img src="loading.gif" alt="loading"></div>
-        <button id="matchmakeButton" onclick="loadGifShow()">Matchmake</button>
-    </section>
+    <!-- Matchmake Panel -->
+    <section id="matchmake" class="cartridge-panel hidden">
+      <div class="panel-header">
+        <h2>Find a User Based on Your Profile</h2>
+      </div>
 
-    <footer>
-        <a href="..\../home-page.html">Plaza</a> 
-        <a href="../Social-HomePage.html">Social</a>
-        <a href="..\..\Messages/MessagesPage.html">Messages</a>
-        <a href="..\..\Settings/SettingsPage.html">Settings</a>
-    </footer>
+      <div id="loadingGif" class="loading-box hideImg">
+        <img src="loading.gif" alt="loading" />
+      </div>
+
+      <div id="matchResult" class="results-list"></div>
+
+      <div class="panel-actions">
+        <button type="button" id="matchmakeButton" class="primary-action-btn" onclick="loadGifShow()">Matchmake</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../Social-HomePage.html"><strong>Social</strong></a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <a href="../../Settings/SettingsPage.html">Settings</a>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="findAUser.js"></script>
 </body>
 </html>
