@@ -1,0 +1,179 @@
+/* Add New Friend Styles */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.subpage-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.subpage-title-group h1 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.add-friend-wrapper {
+  max-width: 560px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Primary Search Cartridge */
+#searchArea.cartridge-panel {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-header {
+  padding-bottom: 14px;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.panel-header h2 {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+#searchBar {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+#searchBar:focus {
+  background: var(--paper);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.search-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#sendReq.primary-action-btn {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13px 22px;
+  font-size: 13px;
+  box-shadow: 4px 4px 0px var(--ink-muted);
+}
+
+#sendReq.primary-action-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.request-feedback {
+  display: none;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border: 2px solid var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.request-feedback.visible {
+  display: block;
+}
+
+/* Secondary Navigation Cartridges */
+#otherButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.secondary-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.secondary-card-btn {
+  width: 100%;
+  padding: 18px 22px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 900;
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.secondary-card-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0px var(--ink);
+}
+
+.secondary-card-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+/* Responsive HUD Clearance */
+@media (max-width: 1280px) {
+  body.scrolled .add-friend-wrapper {
+    padding-left: 118px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .add-friend-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .add-friend-wrapper {
+    padding-left: 102px;
+    padding-right: 16px;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}
