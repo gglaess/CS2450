@@ -6,6 +6,7 @@
     <title>Find A User</title>
     <link href="..\..\main-style.css" rel="stylesheet" >
     <link href="FindAUser.css" rel="stylesheet" >
+    <script src="findAUser.js"></script>
 </head>
 <body>
     <header>
@@ -15,7 +16,28 @@
         </a>
     </header>
 
+    <section id="choices">
+        <button id="filterChoice" onclick="filterShow()">Filter</button>
+        <button id="matchmakeChoice" onclick="matchmakeShow()">Matchmake</button>
+    </section>
 
+    <section id="filter" class="popupbox hidden">
+        <p>Select Traits</p>
+        <button id="comp">Competitive</button>
+        <button id="cas">Casual</button>
+        <button>Talkative</button>
+        <button>Quiet</button>
+        <button>Energetic</button>
+        <button>Calm</button>
+        <br>
+        <button id="filteredSearch">Search</button>
+    </section>
+
+    <section id="matchmake" class="popupbox hidden">
+        <h1>Find a User Based on Your Profile</h1>
+        <div id="loadingGif" class="hideImg"><img src="loading.gif" alt="loading"></div>
+        <button id="matchmakeButton" onclick="loadGifShow()">Matchmake</button>
+    </section>
 
     <footer>
         <a href="..\../home-page.html">Plaza</a> 
