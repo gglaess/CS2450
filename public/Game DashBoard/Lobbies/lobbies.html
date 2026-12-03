@@ -3,33 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lobby</title>
-  <link rel="stylesheet" href="../../main-style.css" />
+  <title>Lobby // Plaza</title>
+  <link rel="stylesheet" href="../../main-style-new.css" />
   <link rel="stylesheet" href="Lobbies.css" />
 </head>
 <body>
-  <header>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
     <div class="left-controls">
       <button id="backButton">&larr; Back to Dashboard</button>
+      <div class="lobby-title-group">
+        <span class="plaza-badge">TSC</span>
+        <div class="lobby-heading-stack">
+          <h1 id="gameTitle">Game Lobby</h1>
+          <span id="gameGenre" class="lobby-genre-badge">Multiplayer</span>
+        </div>
+      </div>
     </div>
 
-    
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
   </header>
 
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">TSC</span>
+
+    <div class="hud-divider"></div>
+
+    <button id="hudBackButton" class="hud-action-btn" title="Back to Dashboard">
+      &larr;<br>HUB
+    </button>
+  </aside>
+
   <main class="lobby-container">
-    <section class="lobby-intro">
-      <h1 id="gameTitle">Game Lobby</h1>
-      <p><span id="gameGenre"></span> &bull; Join and start playing with other players.</p>
+    <!-- Lobby Summary Cartridge -->
+    <section class="lobby-intro-card">
+      <div class="intro-copy">
+        <span class="lobby-tag">ACTIVE SESSION</span>
+        <h2 id="lobbySubtitle">Game Lobby</h2>
+        <p>Join an open slot below to squad up and launch directly with lobby players.</p>
+      </div>
+      <div class="lobby-capacity-box">
+        <span class="capacity-label">SLOTS</span>
+        <span id="lobbyCount" class="lobby-count">0 / 6</span>
+      </div>
     </section>
 
+    <!-- Players Roster Cartridge -->
     <section class="lobby-panel">
       <div class="lobby-panel-title">
         <span>Players in Lobby</span>
-        <span id="lobbyCount" class="lobby-count">0 / 6</span>
+        <span id="lobbyStatusPill" class="panel-status-pill">OPEN LOBBY</span>
       </div>
+
       <div id="lobbyPlayers"></div>
+
       <div class="lobby-actions">
-        <button id="joinButton" class="join-lobby-btn" onclick="joinLobby()">Join Lobby</button>
+        <button type="button" id="joinButton" class="join-lobby-btn" onclick="joinLobby()">Join Lobby</button>
       </div>
     </section>
   </main>
@@ -42,14 +77,78 @@
   </footer>
 
   <script>
+    // Scroll HUD Toggle
+    function updateHeaderSwap(scrollY = window.scrollY) {
+      document.body.classList.toggle('scrolled', scrollY > 75);
+    }
+
+    window.addEventListener('scroll', () => updateHeaderSwap(window.scrollY), { passive: true });
+    window.addEventListener('resize', () => updateHeaderSwap(window.scrollY));
+    updateHeaderSwap(window.scrollY);
+
     const lobbyData = {
+      // Plaza Catalog Games
+      'nebula-drifters': {
+        name: 'Nebula Drifters',
+        genre: 'Sci-Fi Racing',
+        players: [
+          { name: 'CosmicOtter90', status: 'Orion Circuit • Lap 3', friend: true },
+          { name: 'SwiftBadger42', status: 'Custom Hover-Rig Garage', friend: false },
+          { name: 'RogueTurnip12', status: 'Ranked Drift Queue', friend: false }
+        ]
+      },
+      'voxel-kingdoms': {
+        name: 'Voxel Kingdoms',
+        genre: 'Sandbox RPG',
+        players: [
+          { name: 'IronMoose37', status: 'Obsidian Citadel Raid', friend: false },
+          { name: 'SilentCactus27', status: 'Sky-Islands Survival', friend: true },
+          { name: 'PixelWombat51', status: 'Guild Forge & Market', friend: false }
+        ]
+      },
+      'cyber-clash': {
+        name: 'Cyber Clash',
+        genre: 'Arena Battler',
+        players: [
+          { name: 'LunarViper99', status: 'Ranked 3v3 • Match Point', friend: true },
+          { name: 'VelvetFalcon63', status: 'Cyber-Deck Loadouts', friend: true },
+          { name: 'RogueTurnip12', status: 'Neon Dojo Scrims', friend: false }
+        ]
+      },
+      'neon-strikers': {
+        name: 'Neon Strikers',
+        genre: 'Arcade Sports',
+        players: [
+          { name: 'NeonGecko84', status: 'Overtime • 3-3', friend: false },
+          { name: 'CrispyToast71', status: '3v3 Pro Cup', friend: true }
+        ]
+      },
+      'shadow-protocol': {
+        name: 'Shadow Protocol',
+        genre: 'Tactical Stealth',
+        players: [
+          { name: 'FrostFerret08', status: 'Blackout Vault • Ghost Run', friend: false },
+          { name: 'LunarViper99', status: 'Loadout Briefing', friend: true },
+          { name: 'CosmicOtter90', status: 'Co-op Extraction', friend: true }
+        ]
+      },
+      'aether-chronicles': {
+        name: 'Aether Chronicles',
+        genre: 'Co-op Adventure',
+        players: [
+          { name: 'FrostPanda18', status: 'Sunken Astral Temple', friend: true },
+          { name: 'PixelWombat51', status: 'Airship Dock #03', friend: false }
+        ]
+      },
+
+      // Legacy Games
       gta: {
-        name: 'GTA VI Lobby',
+        name: 'GTA VI',
         genre: 'Action-Adventure',
         players: [
           { name: 'FrostPanda18', status: 'In Heist Prep • 12m', friend: true },
           { name: 'SwiftBadger42', status: 'Vice Beach Free Roam', friend: false },
-          { name: 'TurboWalrus84', status: 'Street Race Lobby', friend: false }
+          { name: 'NeonGecko84', status: 'Street Race Lobby', friend: false }
         ]
       },
       apex: {
@@ -57,7 +156,7 @@
         genre: 'Battle Royale',
         players: [
           { name: 'FrostPanda18', status: 'Ranked Trios • Top 5', friend: true },
-          { name: 'CrispyToast71', status: 'Firing Range', friend: false },
+          { name: 'CrispyToast71', status: 'Firing Range', friend: true },
           { name: 'LunarViper99', status: 'Mixtape: Control', friend: true }
         ]
       },
@@ -65,8 +164,8 @@
         name: 'Madden NFL 27',
         genre: 'Sports',
         players: [
-          { name: 'SwiftBadger42', status: 'Online in Franchise', friend: true },
-          { name: 'VelvetFalcon63', status: 'Looking for a match', friend: false }
+          { name: 'SwiftBadger42', status: 'Online in Franchise', friend: false },
+          { name: 'VelvetFalcon63', status: 'Looking for a match', friend: true }
         ]
       },
       mc: {
@@ -74,7 +173,7 @@
         genre: 'Sandbox',
         players: [
           { name: 'CrispyToast71', status: 'Building a new base', friend: true },
-          { name: 'NeonWombat55', status: 'Exploring the Nether', friend: false }
+          { name: 'PixelWombat51', status: 'Exploring the Nether', friend: false }
         ]
       },
       lol: {
@@ -82,16 +181,16 @@
         genre: 'MOBA',
         players: [
           { name: 'LunarViper99', status: 'Ranked Solo/Duo • 22m', friend: true },
-          { name: 'SilentCactus27', status: 'Champion Select', friend: false }
+          { name: 'SilentCactus27', status: 'Champion Select', friend: true }
         ]
       },
       zel: {
         name: 'CoD: MW4',
         genre: 'FPS',
         players: [
-          { name: 'TurboWalrus84', status: 'In Match', friend: true },
+          { name: 'IronMoose37', status: 'In Match', friend: false },
           { name: 'RogueTurnip12', status: 'Ranked Queue', friend: false },
-          { name: 'CosmicOtter90', status: 'Main Menu', friend: false }
+          { name: 'CosmicOtter90', status: 'Main Menu', friend: true }
         ]
       }
     };
@@ -105,34 +204,48 @@
       ]
     };
 
-    const gameId = new URLSearchParams(window.location.search).get('id') || 'gta';
+    const gameId = new URLSearchParams(window.location.search).get('id') || 'nebula-drifters';
     const game = lobbyData[gameId] || fallback;
     const capacity = 6;
     let joined = false;
 
-    document.title = `${game.name} Lobby`;
+    const goBackToDashboard = () => {
+      window.location.href = `../game-dashboard.html?id=${encodeURIComponent(gameId)}`;
+    };
+
+    document.title = `${game.name} // Lobby`;
     document.getElementById('gameTitle').innerText = game.name;
     document.getElementById('gameGenre').innerText = game.genre;
-    document.getElementById('backButton').onclick = () => {
-      window.location.href = `../game-dashboard.html?id=${gameId}`;
-    };
+    document.getElementById('lobbySubtitle').innerText = `${game.name} — Squad Lobby`;
+    document.getElementById('backButton').onclick = goBackToDashboard;
+    document.getElementById('hudBackButton').onclick = goBackToDashboard;
 
     function renderLobby() {
       const players = joined
-        ? [...game.players, { name: 'You', status: 'Ready to play', friend: false }]
+        ? [...game.players, { name: 'HappyDragon22 (You)', status: 'Ready to play', friend: false, isSelf: true }]
         : game.players;
+
       const countText = `${players.length} / ${capacity}`;
+      const joinBtn = document.getElementById('joinButton');
+      const statusPill = document.getElementById('lobbyStatusPill');
 
       document.getElementById('lobbyCount').innerText = countText;
-      document.getElementById('joinButton').innerText = joined ? 'Leave Lobby' : 'Join Lobby';
-      document.getElementById('joinButton').classList.toggle('leave-lobby-btn', joined);
+      joinBtn.innerText = joined ? 'Leave Lobby' : 'Join Lobby';
+      joinBtn.classList.toggle('leave-lobby-btn', joined);
+
+      if (statusPill) {
+        statusPill.innerText = joined ? 'IN LOBBY' : 'OPEN LOBBY';
+        statusPill.classList.toggle('active-slot', joined);
+      }
+
       document.getElementById('lobbyPlayers').innerHTML = players.map(player => `
-        <div class="lobby-player">
+        <div class="lobby-player ${player.isSelf ? 'self-player' : ''}">
           <span class="player-dot" aria-hidden="true"></span>
           <div class="player-details">
             <div class="player-name">
-              ${player.name}
+              <span>${player.name}</span>
               ${player.friend ? '<span class="friend-badge">Friend</span>' : ''}
+              ${player.isSelf ? '<span class="self-badge">You</span>' : ''}
             </div>
             <div class="player-status">${player.status}</div>
           </div>
