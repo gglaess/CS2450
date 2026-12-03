@@ -51,7 +51,7 @@
         <div id="playerList"></div>
       </aside>
 
-      <!-- Right Column: Community Discussions -->
+      <!-- Right Column: Reddit-style Discussions -->
       <section class="panel">
         <div class="panel-title">
           <span>Game Discussions</span>
@@ -95,150 +95,16 @@
       'LunarViper99',
       'CrispyToast71',
       'FrostPanda18',
-      'NeonGecko84',
+      'TurboWalrus84',
       'VelvetFalcon63',
       'SilentCactus27',
-      'PixelWombat51',
+      'NeonWombat55',
       'RogueTurnip12',
       'CosmicOtter90'
     ];
 
-    // Unified Game Database (Supports Plaza IDs & Legacy IDs)
+    // Tailored data per game (matches the exact friend counts & tags from the Plaza)
     const gamesDB = {
-      'nebula-drifters': {
-        name: 'Nebula Drifters',
-        genre: 'Sci-Fi Racing',
-        friends: 3,
-        all: 248,
-        activities: ['Orion Circuit • Lap 3', 'Time Trial Qualifier', 'Custom Hover-Rig Garage', 'Ranked Drift Queue'],
-        posts: [
-          {
-            id: 1001,
-            author: 'CosmicOtter90',
-            time: '35m ago',
-            title: 'Best thruster tuning for zero-G hairpins on Sector 9?',
-            body: 'Running twin ion dampers right now—super fast on straights but sliding wide out of Turn 4.',
-            votes: 24,
-            userVoted: 0,
-            comments: [
-              { author: 'SwiftBadger42', text: 'Drop rear stabilizer by 2 clicks and feather boost before the apex.' }
-            ]
-          },
-          {
-            id: 1002,
-            author: 'RogueTurnip12',
-            time: '3h ago',
-            title: 'Hosting a 12-player private Grand Prix lobby tonight',
-            body: 'No collisions, stock class only. Drop your tag if you want an invite.',
-            votes: 17,
-            userVoted: 0,
-            comments: []
-          }
-        ]
-      },
-      'voxel-kingdoms': {
-        name: 'Voxel Kingdoms',
-        genre: 'Sandbox RPG',
-        friends: 2,
-        all: 512,
-        activities: ['Obsidian Citadel Raid', 'Sky-Islands Survival', 'Guild Forge & Market', 'Dungeon Delve • Floor 12'],
-        posts: [
-          {
-            id: 1003,
-            author: 'IronMoose37',
-            time: '1h ago',
-            title: 'Finished the automated mithril smelter at West Keep!',
-            body: 'Public chest room is open by the portal gate—help yourselves to ingots before raid night.',
-            votes: 43,
-            userVoted: 0,
-            comments: [
-              { author: 'PixelWombat51', text: 'Absolute lifesaver, needed gear repairs before the boss run.' }
-            ]
-          }
-        ]
-      },
-      'cyber-clash': {
-        name: 'Cyber Clash',
-        genre: 'Arena Battler',
-        friends: 4,
-        all: 389,
-        activities: ['Ranked 3v3 • Match Point', 'Cyber-Deck Loadouts', 'Neon Dojo Scrims', 'In Lobby'],
-        posts: [
-          {
-            id: 1004,
-            author: 'LunarViper99',
-            time: '50m ago',
-            title: 'LF1 Support / Controller for Diamond ranked push',
-            body: 'We have Entry and Bruiser locked in. Mic preferred, chill comms.',
-            votes: 14,
-            userVoted: 0,
-            comments: [
-              { author: 'RogueTurnip12', text: 'I main Pulse Medic—inviting now!' }
-            ]
-          }
-        ]
-      },
-      'neon-strikers': {
-        name: 'Neon Strikers',
-        genre: 'Arcade Sports',
-        friends: 2,
-        all: 174,
-        activities: ['Overtime • 3-3', '3v3 Pro Cup', 'Training Arena', 'Clubhouse Lobby'],
-        posts: [
-          {
-            id: 1005,
-            author: 'NeonGecko84',
-            time: '2h ago',
-            title: 'Cleanest wall-pass redirect I have hit all season',
-            body: 'Banked it off the upper laser rail right at the buzzer to force OT.',
-            votes: 29,
-            userVoted: 0,
-            comments: []
-          }
-        ]
-      },
-      'shadow-protocol': {
-        name: 'Shadow Protocol',
-        genre: 'Tactical Stealth',
-        friends: 3,
-        all: 205,
-        activities: ['Blackout Vault • Ghost Run', 'Loadout Briefing', 'Co-op Extraction', 'In Lobby'],
-        posts: [
-          {
-            id: 1006,
-            author: 'FrostFerret08',
-            time: '1h ago',
-            title: 'Need 1 stealth specialist for no-alarm Vault Heist',
-            body: 'EMP disrupters and thermal optics ready—going for the clean extraction bonus.',
-            votes: 21,
-            userVoted: 0,
-            comments: [
-              { author: 'LunarViper99', text: 'Count me in, I have the Level 4 keycard.' }
-            ]
-          }
-        ]
-      },
-      'aether-chronicles': {
-        name: 'Aether Chronicles',
-        genre: 'Co-op Adventure',
-        friends: 2,
-        all: 310,
-        activities: ['Sunken Astral Temple', 'Airship Dock #03', 'World Boss: Leviathan', 'Crafting Camp'],
-        posts: [
-          {
-            id: 1007,
-            author: 'PixelWombat51',
-            time: '4h ago',
-            title: 'Secret rune puzzle solution in the Astral Temple',
-            body: 'Light the North, West, then South braziers in that order to unlock the hidden relic chest.',
-            votes: 52,
-            userVoted: 0,
-            comments: [
-              { author: 'FrostPanda18', text: 'Worked first try! Dropped an epic windstaff.' }
-            ]
-          }
-        ]
-      },
       gta: {
         name: 'GTA VI',
         genre: 'Action-Adventure',
@@ -257,6 +123,16 @@
             comments: [
               { author: 'SilentCactus27', text: 'I am on right now, invite me!' }
             ]
+          },
+          {
+            id: 102,
+            author: 'CosmicOtter90',
+            time: '4h ago',
+            title: 'Fastest sports car after the Day 1 patch?',
+            body: 'Tested the Banshee GTS vs the new Pegassi—anyone got lap times yet?',
+            votes: 34,
+            userVoted: 0,
+            comments: []
           }
         ]
       },
@@ -361,6 +237,7 @@
       }
     };
 
+    // Fallback generator if user adds a library game (Overwatch 2, CS2, etc.)
     const fallbackNames = {
       ow2: { name: 'Overwatch 2', genre: 'Hero Shooter', friends: 4, all: 37 },
       cs2: { name: 'Counter-Strike 2', genre: 'Tactical FPS', friends: 2, all: 61 },
@@ -369,7 +246,7 @@
     };
 
     const params = new URLSearchParams(window.location.search);
-    const gameId = params.get('id') || 'nebula-drifters';
+    const gameId = params.get('id') || 'gta';
 
     const currentGame = gamesDB[gameId] || {
       ...(fallbackNames[gameId] || { name: 'Game Hub', genre: 'Multiplayer', friends: 2, all: 20 }),
@@ -390,10 +267,12 @@
 
     let posts = currentGame.posts;
 
+    // Generates the exact same friends shown on the Plaza card, plus extra online players
     function buildRoster() {
       const roster = [];
       const friendCount = currentGame.friends;
 
+      // 1. Exact friends from home-page.html formula
       for (let i = 0; i < friendCount; i++) {
         const tag = tags[(i * 3 + friendCount) % tags.length];
         roster.push({
@@ -404,6 +283,7 @@
         });
       }
 
+      // 2. Fill remaining spots with non-friend players online
       for (let i = 0; i < tags.length && roster.length < 6; i++) {
         const tag = tags[(i + friendCount) % tags.length];
         if (!roster.some(p => p.tag === tag)) {
