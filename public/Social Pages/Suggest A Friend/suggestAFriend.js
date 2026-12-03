@@ -59,3 +59,45 @@ function editConfirmationText(){
     
 
 }
+
+// used chatGPT to create
+function changePFP(userNumber){
+    // Get the selected username
+    const username = document.getElementById("user" + userNumber).value;
+
+    // Get the corresponding profile picture
+    const profilePicture = document.getElementById("pfp" + userNumber);
+    
+    // Change the image depending on the selected username
+    switch(username) {
+
+        case "CosmicOtter90":
+            profilePicture.src = "../Icons/pfps/SeaOtter.jpg";
+            break;
+
+        case "CrispyToast71":
+            profilePicture.src = "../Icons/pfps/toast.jpg";
+            break;
+
+        case "FrostPanda18":
+            profilePicture.src = "../Icons/pfps/pandasPFP.png";
+            break;
+
+        case "LunarViper99":
+            profilePicture.src = "../Icons/pfps/viper.jpg";
+            break;
+
+        case "SilentCactus27":
+            profilePicture.src = "../Icons/pfps/cactus.png";
+            break;
+
+        case "VelvetFalcon63":
+            profilePicture.src = "../Icons/pfps/falcon.jpg";
+            break;
+
+        default:
+            profilePicture.src = "../Icons/defaultPerson.png";
+    }
+}
+
+
