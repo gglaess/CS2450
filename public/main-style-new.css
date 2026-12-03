@@ -200,6 +200,7 @@ body.editing .done-btn {
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes blink {
@@ -207,22 +208,41 @@ body.editing .done-btn {
   50% { opacity: 0.25; }
 }
 
-/* Hard-Edge Segmented Toggle */
+/* Hard-Edge Segmented Toggle with Pixel-Exact Sliding Ink Pill */
 .toggle {
+  position: relative;
   display: inline-flex;
   border: 2px solid var(--ink);
   background: var(--paper);
   cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+}
+
+.toggle-glider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--ink);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .toggle span {
+  position: relative;
+  z-index: 1;
   padding: 7px 14px;
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: color 0.22s ease;
 }
 
 .toggle span + span {
@@ -230,7 +250,7 @@ body.editing .done-btn {
 }
 
 .toggle span.active {
-  background: var(--ink);
+  background: transparent;
   color: var(--paper);
 }
 
@@ -292,6 +312,7 @@ body.scrolled .vertical-hud-right {
   gap: 4px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .hud-online #hudOnlineCount,
@@ -309,15 +330,34 @@ body.scrolled .vertical-hud-right {
 }
 
 .hud-toggle {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ink);
   background: var(--paper);
   cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+}
+
+.hud-toggle-glider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  background: var(--ink);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hud-toggle span {
+  position: relative;
+  z-index: 1;
   padding: 7px 2px;
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -325,7 +365,7 @@ body.scrolled .vertical-hud-right {
   font-weight: 900;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: color 0.22s ease;
 }
 
 .hud-toggle span + span {
@@ -333,7 +373,7 @@ body.scrolled .vertical-hud-right {
 }
 
 .hud-toggle span.active {
-  background: var(--ink);
+  background: transparent;
   color: var(--paper);
 }
 
@@ -448,22 +488,22 @@ main.vertical-stack {
 }
 
 .cartridge-left {
-  min-width: 0; /* Prevents horizontal carousel from stretching grid column */
+  min-width: 0;
   background: var(--surface-alt);
   color: var(--ink);
-  padding: 28px 32px;
+  padding: 26px 30px;
   border-right: 3px solid var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   position: relative;
 }
 
 .card-brand-lockup {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 /* Game Icon / Box Art Container */
@@ -498,7 +538,7 @@ main.vertical-stack {
 }
 
 .game-title {
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(26px, 3.3vw, 38px);
   font-weight: 900;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -506,12 +546,23 @@ main.vertical-stack {
   color: var(--ink);
 }
 
+/* Mid Row: Genre Tag on Left + Active Crowd Silhouettes in the Open Space */
+.card-mid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 92px;
+  padding: 4px 0;
+}
+
 .card-badge-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-top: -70px; /* Increase negative number (e.g., -20px) to shift it higher */
+  align-items: flex-start;
+  align-self: flex-start;
+  margin-top: 2px;
+  transform: translateY(-10px);
+  flex-shrink: 0;
 }
 
 .game-genre {
@@ -523,6 +574,95 @@ main.vertical-stack {
   background: var(--paper);
   color: var(--ink);
   border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+.crowd-clusters {
+  position: absolute;
+  top: 102px;
+  right: 30px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.crowd-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.crowd-group.is-focused {
+  opacity: 1;
+}
+
+.crowd-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+}
+
+.crowd-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.crowd-group.is-focused .crowd-tag {
+  color: var(--ink);
+}
+
+.crowd-num {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crowd-num.is-pulsing {
+  transform: scale(1.12);
+}
+
+.crowd-visual {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+/* Crisp Vector Crowd SVG (No CSS transform scaling so edges stay razor sharp) */
+.crowd-svg {
+  display: block;
+  height: 68px;
+  width: auto;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+@keyframes crowdPersonRise {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.crowd-person-enter {
+  opacity: 0;
+  animation: crowdPersonRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) forwards;
 }
 
 .index-stamp {
@@ -535,7 +675,7 @@ main.vertical-stack {
   border: 2px solid var(--ink);
 }
 
-/* Horizontal Gamer Stats Carousel (Bottom of Left Side)*/
+/* Horizontal Gamer Stats Carousel (Bottom of Left Side) */
 .stats-carousel-shell {
   position: relative;
   width: 100%;
@@ -555,19 +695,19 @@ main.vertical-stack {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .stats-carousel-viewport::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+  display: none;
 }
 
 .stats-carousel-track {
   display: flex;
   width: max-content;
   align-items: stretch;
-  padding-right: 40px; /* Keeps last stat clear of the arrow button when scrolled to end */
+  padding-right: 40px;
 }
 
 .stat-chip {
@@ -610,7 +750,7 @@ main.vertical-stack {
   white-space: nowrap;
 }
 
-/* Standalone Scroll Arrow Cue on Right Edge (No Glass Overlay) */
+/* Standalone Scroll Arrow Cue on Right Edge */
 @keyframes nudgeRight {
   0%, 100% { transform: translate(0, -50%); }
   50% { transform: translate(3px, -50%); }
@@ -679,6 +819,7 @@ main.vertical-stack {
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0px var(--ink-muted);
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .slot-status {
@@ -710,6 +851,23 @@ main.vertical-stack {
   font-weight: 700;
   line-height: 1.5;
   color: var(--ink);
+}
+
+/* Smooth Mode Transition Helper for Listed Players & Labels */
+.mode-swap-target {
+  transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mode-swap-target.is-swapping-out {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+
+.mode-swap-target.is-swapping-in {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: none !important;
 }
 
 .card-footer-cta {
@@ -1017,5 +1175,13 @@ footer a:hover::after {
   .cartridge-left {
     border-right: none;
     border-bottom: 3px solid var(--ink);
+  }
+
+  .card-mid-row {
+    flex-wrap: wrap;
+  }
+
+  .crowd-clusters {
+    justify-content: flex-start;
   }
 }

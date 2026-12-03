@@ -14,16 +14,17 @@
   <header id="topHeader">
     <div class="left-controls">
       <span class="plaza-badge">TSC</span>
-      <strong>Welcome, Penelope!</strong>
+      <strong>Welcome, HappyDragon22!</strong>
     </div>
 
     <div class="right-controls">
       <div class="online-pill">
         <span id="onlineText">13 online</span>
       </div>
-      <div class="toggle" onclick="toggleMode()">
+      <div class="toggle" id="topToggle" onclick="toggleMode()">
+        <div class="toggle-glider" id="topToggleGlider"></div>
         <span id="optFriends" class="active">Friends</span>
-        <span id="optAll">All Players</span>
+        <span id="optAll">All Online</span>
       </div>
     </div>
   </header>
@@ -41,7 +42,8 @@
 
     <div class="hud-divider"></div>
 
-    <div class="hud-toggle" onclick="toggleMode()" title="Switch Friend / All Feed">
+    <div class="hud-toggle" id="hudToggle" onclick="toggleMode()" title="Switch Friend / All Feed">
+      <div class="hud-toggle-glider" id="hudToggleGlider"></div>
       <span id="hudOptFriends" class="active">FRIEND</span>
       <span id="hudOptAll">ALL</span>
     </div>
@@ -109,19 +111,46 @@
     let isEditing = false;
     let draggedIndex = null;
     let horizontalLenisInstances = [];
+    const activeNumberTimers = new WeakMap();
+    const activeSwapTimers = new WeakMap();
+    const activeCrowdTimers = new WeakMap();
 
-    const tags = [
-      'SwiftBadger42',
-      'LunarViper99',
-      'CrispyToast71',
-      'FrostPanda18',
-      'TurboWalrus84',
-      'VelvetFalcon63',
-      'SilentCactus27',
-      'NeonWombat55',
-      'RogueTurnip12',
-      'CosmicOtter90'
+    // 
+    // "gamertag" style generator
+    // 
+    const tagAdjectives = [
+      'Swift', 'Lunar', 'Crispy', 'Frost', 'Turbo', 'Velvet', 'Silent', 'Neon',
+      'Rogue', 'Cosmic', 'Shadow', 'Hyper', 'Iron', 'Solar', 'Crimson', 'Cobalt',
+      'Static', 'Phantom', 'Glitch', 'Pixel', 'Apex', 'Nova', 'Zero', 'Obsidian',
+      'Electric', 'Savage', 'Arctic', 'Blaze', 'Stealth', 'Omega', 'Vortex', 'Echo',
+      'Prism', 'Gilded', 'Bionic', 'Quantum', 'Cyber', 'Hollow', 'Feral', 'Nitro'
     ];
+
+    const tagNouns = [
+      'Badger', 'Viper', 'Toast', 'Panda', 'Walrus', 'Falcon', 'Cactus', 'Wombat',
+      'Turnip', 'Otter', 'Lynx', 'Raptor', 'Phoenix', 'Coyote', 'Mantis', 'Jackal',
+      'Specter', 'Knight', 'Nomad', 'Drifter', 'Striker', 'Cobra', 'Wolf', 'Raven',
+      'Titan', 'Spark', 'Pulse', 'Byte', 'Cipher', 'Dagger', 'Comet', 'Horizon',
+      'Maverick', 'Bandit', 'Golem', 'Hawk', 'Shark', 'Bison', 'Gecko', 'Sentinel'
+    ];
+
+    function generateUniqueGamertagPool(totalNeeded) {
+      const used = new Set();
+      const pool = [];
+
+      while (pool.length < totalNeeded) {
+        const adj = tagAdjectives[Math.floor(Math.random() * tagAdjectives.length)];
+        const noun = tagNouns[Math.floor(Math.random() * tagNouns.length)];
+        const num = String(Math.floor(Math.random() * 90) + 10);
+        const tag = `${adj}${noun}${num}`;
+
+        if (!used.has(tag)) {
+          used.add(tag);
+          pool.push(tag);
+        }
+      }
+      return pool;
+    }
 
     const gameLogos = {
       gta: '<img src="icons/gta6.png" alt="GTA VI" />',
@@ -279,20 +308,237 @@
       }
     ];
 
-    function getPlayersText(count) {
+    function assignUniqueGameRosters() {
+      const totalFriends = library.reduce((sum, g) => sum + g.friends, 0);
+      const totalGlobal = library.reduce((sum, g) => sum + g.all, 0);
+      const uniquePool = generateUniqueGamertagPool(totalFriends + totalGlobal + 50);
+
+      let cursor = 0;
+      library.forEach(game => {
+        game.friendRoster = uniquePool.slice(cursor, cursor + game.friends);
+        cursor += game.friends;
+
+        const extraGlobalCount = Math.max(0, game.all - game.friends);
+        const extraGlobal = uniquePool.slice(cursor, cursor + extraGlobalCount);
+        cursor += extraGlobalCount;
+
+        game.globalRoster = [...game.friendRoster, ...extraGlobal];
+      });
+
+      activeGames = activeGames.map(ag => {
+        const matched = library.find(l => l.id === ag.id);
+        return matched ? { ...matched } : ag;
+      });
+    }
+
+    assignUniqueGameRosters();
+
+    function getPlayersText(game) {
+      const roster = showAll ? game.globalRoster : game.friendRoster;
+      const count = roster.length;
       const shown = Math.min(count, 5);
-      const list = [];
-      for (let i = 0; i < shown; i++) {
-        list.push(tags[(i * 3 + count) % tags.length]);
+      const list = roster.slice(0, shown);
+      if (count > 5) {
+        return `${list.join(', ')} +${count - 5} more`;
       }
-      if (count > 5) list.push(`+${count - 5} more`);
       return list.join(', ');
+    }
+
+    // 
+    // silhouette crowds
+    // 
+    function getPersonFigurePaths(x, y) {
+      const cx = Number(x);
+      const top = Number(y);
+      const r = (n) => n.toFixed(1);
+
+      const head = `<circle cx="${r(cx)}" cy="${r(top + 5.5)}" r="4.6" fill="#27272a" stroke="#e4e4e7" stroke-width="0.3" />`;
+
+      const d = [
+        `M ${r(cx - 6.4)} ${r(top + 12.0)}`,
+        `Q ${r(cx)} ${r(top + 11.2)} ${r(cx + 6.4)} ${r(top + 12.0)}`,
+        `Q ${r(cx + 8.4)} ${r(top + 12.4)} ${r(cx + 8.4)} ${r(top + 14.8)}`,
+        `L ${r(cx + 8.4)} ${r(top + 27.2)}`,
+        `Q ${r(cx + 8.4)} ${r(top + 28.6)} ${r(cx + 7.1)} ${r(top + 28.6)}`,
+        `Q ${r(cx + 5.8)} ${r(top + 28.6)} ${r(cx + 5.8)} ${r(top + 27.2)}`,
+        `L ${r(cx + 5.8)} ${r(top + 17.5)}`,
+        `L ${r(cx + 4.9)} ${r(top + 17.5)}`,
+        `L ${r(cx + 4.9)} ${r(top + 43.5)}`,
+        `Q ${r(cx + 4.9)} ${r(top + 45.2)} ${r(cx + 3.1)} ${r(top + 45.2)}`,
+        `Q ${r(cx + 1.3)} ${r(top + 45.2)} ${r(cx + 1.3)} ${r(top + 43.5)}`,
+        `L ${r(cx + 1.3)} ${r(top + 29.5)}`,
+        `L ${r(cx - 1.3)} ${r(top + 29.5)}`,
+        `L ${r(cx - 1.3)} ${r(top + 43.5)}`,
+        `Q ${r(cx - 1.3)} ${r(top + 45.2)} ${r(cx - 3.1)} ${r(top + 45.2)}`,
+        `Q ${r(cx - 4.9)} ${r(top + 45.2)} ${r(cx - 4.9)} ${r(top + 43.5)}`,
+        `L ${r(cx - 4.9)} ${r(top + 17.5)}`,
+        `L ${r(cx - 5.8)} ${r(top + 17.5)}`,
+        `L ${r(cx - 5.8)} ${r(top + 27.2)}`,
+        `Q ${r(cx - 5.8)} ${r(top + 28.6)} ${r(cx - 7.1)} ${r(top + 28.6)}`,
+        `Q ${r(cx - 8.4)} ${r(top + 28.6)} ${r(cx - 8.4)} ${r(top + 27.2)}`,
+        `L ${r(cx - 8.4)} ${r(top + 14.8)}`,
+        `Q ${r(cx - 8.4)} ${r(top + 12.4)} ${r(cx - 6.4)} ${r(top + 12.0)}`,
+        'Z'
+      ].join(' ');
+
+      return `${head}<path d="${d}" fill="#27272a" stroke="#e4e4e7" stroke-width="0.3" stroke-linejoin="round" />`;
+    }
+
+    function buildCrowdSvg(count, animateEnter = false) {
+      const displayCount = count <= 14
+        ? Math.max(1, count)
+        : Math.min(20, 13 + Math.round((count - 14) / 9));
+
+      let rowCounts = [];
+      if (displayCount <= 2) {
+        rowCounts = [displayCount];
+      } else if (displayCount === 3) {
+        rowCounts = [1, 2];
+      } else if (displayCount <= 5) {
+        rowCounts = [displayCount - 3, 3];
+      } else if (displayCount <= 9) {
+        const front = Math.ceil(displayCount / 2);
+        rowCounts = [displayCount - front, front];
+      } else if (displayCount <= 14) {
+        const front = 6;
+        const mid = Math.ceil((displayCount - front) * 0.55);
+        const back = displayCount - front - mid;
+        rowCounts = [back, mid, front].filter(n => n > 0);
+      } else {
+        const front = 7;
+        const midFront = 6;
+        const midBack = 4;
+        const back = Math.max(1, displayCount - front - midFront - midBack);
+        rowCounts = [back, midBack, midFront, front];
+      }
+
+      const spacingX = 14.5;
+      const stepY = 6.2;
+      const totalRows = rowCounts.length;
+      const maxCols = Math.max(...rowCounts);
+
+      const svgWidth = Math.max(36, maxCols * spacingX + 20);
+      const svgHeight = 47 + (totalRows - 1) * stepY;
+
+      let shapes = '';
+      let personIdx = 0;
+
+      rowCounts.forEach((cols, rIdx) => {
+        const rowWidth = (cols - 1) * spacingX;
+        const startX = (svgWidth - rowWidth) / 2;
+        const y = 1 + rIdx * stepY;
+
+        for (let c = 0; c < cols; c++) {
+          const x = startX + c * spacingX;
+          const personSvg = getPersonFigurePaths(x, y);
+          if (animateEnter) {
+            const delay = Math.min(personIdx * 18, 220);
+            shapes += `<g class="crowd-person-enter" style="--enter-delay:${delay}ms">${personSvg}</g>`;
+          } else {
+            shapes += `<g>${personSvg}</g>`;
+          }
+          personIdx++;
+        }
+      });
+
+      return `<svg class="crowd-svg" width="${svgWidth.toFixed(1)}" height="${svgHeight.toFixed(1)}" viewBox="0 0 ${svgWidth.toFixed(1)} ${svgHeight.toFixed(1)}" aria-hidden="true">${shapes}</svg>`;
+    }
+
+    // Smoothly transition the crowd visual without CSS transform raster blur
+    function animateCrowdVisual(visualEl, newCount, delayMs = 0) {
+      if (!visualEl) return;
+      const prevTimer = activeCrowdTimers.get(visualEl);
+      if (prevTimer) clearTimeout(prevTimer);
+
+      const timer = setTimeout(() => {
+        visualEl.classList.remove('is-swapping-in');
+        visualEl.classList.add('is-swapping-out');
+
+        const swapTimer = setTimeout(() => {
+          visualEl.innerHTML = buildCrowdSvg(newCount, true);
+          visualEl.classList.remove('is-swapping-out');
+          visualEl.classList.add('is-swapping-in');
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              visualEl.classList.remove('is-swapping-in');
+            });
+          });
+        }, 160);
+
+        activeCrowdTimers.set(visualEl, swapTimer);
+      }, delayMs);
+
+      activeCrowdTimers.set(visualEl, timer);
+    }
+
+    // Smooth Rolling Counter Helper
+    function animateCounter(el, targetValue, formatter = val => String(val), duration = 380) {
+      if (!el) return;
+      const existingId = activeNumberTimers.get(el);
+      if (existingId) cancelAnimationFrame(existingId);
+
+      const startValue = Number(el.dataset.num ?? parseInt(el.textContent.replace(/\D/g, ''), 10)) || 0;
+      el.dataset.num = targetValue;
+
+      if (startValue === targetValue) {
+        el.textContent = formatter(targetValue);
+        return;
+      }
+
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + (targetValue - startValue) * eased);
+        el.textContent = formatter(current);
+
+        if (progress < 1) {
+          const rafId = requestAnimationFrame(step);
+          activeNumberTimers.set(el, rafId);
+        } else {
+          el.textContent = formatter(targetValue);
+          activeNumberTimers.delete(el);
+        }
+      }
+
+      const rafId = requestAnimationFrame(step);
+      activeNumberTimers.set(el, rafId);
+    }
+
+    // Smooth Slide/Fade Text Swap Helper
+    function animateTextSwap(el, newText, delayMs = 0) {
+      if (!el || el.textContent === newText) return;
+      const prevTimer = activeSwapTimers.get(el);
+      if (prevTimer) clearTimeout(prevTimer);
+
+      const timer = setTimeout(() => {
+        el.classList.remove('is-swapping-in');
+        el.classList.add('is-swapping-out');
+
+        const innerTimer = setTimeout(() => {
+          el.textContent = newText;
+          el.classList.remove('is-swapping-out');
+          el.classList.add('is-swapping-in');
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.classList.remove('is-swapping-in');
+            });
+          });
+        }, 160);
+
+        activeSwapTimers.set(el, innerTimer);
+      }, delayMs);
+
+      activeSwapTimers.set(el, timer);
     }
 
     // Crossfade Top Header & Marquee <-> Left & Right Vertical HUDs on Scroll
     function updateHeaderSwap(scrollY = window.scrollY) {
       const shouldSwap = scrollY > 90;
       document.body.classList.toggle('scrolled', shouldSwap);
+      requestAnimationFrame(syncToggleControls);
     }
 
     // Lenis Scroll-Linked 3D Perspective Tilt on Vertical Cards
@@ -324,6 +570,7 @@
     window.addEventListener('resize', () => {
       updateHeaderSwap(window.scrollY);
       updateScroll3D();
+      syncToggleControls();
     });
 
     // Initialize Horizontal Lenis Smooth Scroll + Arrow Hint
@@ -389,7 +636,6 @@
           isPointerDown = false;
         });
 
-        // Prevent dragging/clicking the carousel from triggering the parent card's openGame()
         shell.addEventListener('click', e => {
           e.stopPropagation();
         });
@@ -405,11 +651,44 @@
       });
     }
 
+    // Position the sliding ink rectangle to match the active option's exact pixel geometry
+    function syncToggleControls() {
+      const optFriends = document.getElementById('optFriends');
+      const optAll = document.getElementById('optAll');
+      const topGlider = document.getElementById('topToggleGlider');
+
+      optFriends.classList.toggle('active', !showAll);
+      optAll.classList.toggle('active', showAll);
+
+      const activeTopSpan = showAll ? optAll : optFriends;
+      if (topGlider && activeTopSpan) {
+        topGlider.style.width = `${activeTopSpan.offsetWidth}px`;
+        topGlider.style.transform = `translateX(${activeTopSpan.offsetLeft}px)`;
+      }
+
+      const hudOptFriends = document.getElementById('hudOptFriends');
+      const hudOptAll = document.getElementById('hudOptAll');
+      const hudGlider = document.getElementById('hudToggleGlider');
+
+      hudOptFriends.classList.toggle('active', !showAll);
+      hudOptAll.classList.toggle('active', showAll);
+
+      const activeHudSpan = showAll ? hudOptAll : hudOptFriends;
+      if (hudGlider && activeHudSpan) {
+        hudGlider.style.height = `${activeHudSpan.offsetHeight}px`;
+        hudGlider.style.transform = `translateY(${activeHudSpan.offsetTop}px)`;
+      }
+    }
+
     function render() {
       const grid = document.getElementById('grid');
 
       grid.innerHTML = activeGames.map((game, i) => {
         const count = showAll ? game.all : game.friends;
+        const crowdLabel = showAll ? 'ALL ONLINE' : 'FRIENDS';
+        const crowdAriaLabel = showAll
+          ? `${game.all} global players`
+          : `${game.friends} active friends`;
         const logoContent = gameLogos[game.id] || '';
         const statsList = game.stats || [
           { label: 'Last Played', value: 'Recently' },
@@ -426,6 +705,7 @@
 
         return `
           <div class="card"
+               data-game-id="${game.id}"
                onclick="openGame('${game.id}')"
                draggable="${isEditing}"
                ondragstart="dragStart(event, ${i})"
@@ -440,8 +720,23 @@
                 <div class="game-title">${game.name}</div>
               </div>
 
-              <div class="card-badge-row">
-                <span class="game-genre">${game.genre}</span>
+              <div class="card-mid-row">
+                <div class="card-badge-row">
+                  <span class="game-genre">${game.genre}</span>
+                </div>
+
+                <!-- Dynamic Crowd Cluster (Friends OR Global based on active toggle) -->
+                <div class="crowd-clusters" aria-label="${crowdAriaLabel}">
+                  <div class="crowd-group is-focused">
+                    <div class="crowd-stat">
+                      <span class="crowd-tag mode-swap-target">${crowdLabel}</span>
+                      <span class="crowd-num" data-num="${count}">${String(count).padStart(2, '0')}</span>
+                    </div>
+                    <div class="crowd-visual mode-swap-target">
+                      ${buildCrowdSvg(count, false)}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="stats-carousel-shell" data-lenis-prevent title="Scroll or drag horizontally for gamer stats">
@@ -456,13 +751,13 @@
 
             <div class="cartridge-right">
               <div class="right-top-bar">
-                <span class="slot-status">${showAll ? 'Global Servers' : 'Squad Feed'}</span>
-                <span class="count">${count} online</span>
+                <span class="slot-status mode-swap-target">${showAll ? 'Global Servers' : 'Squad Feed'}</span>
+                <span class="count" data-num="${count}">${count} online</span>
               </div>
 
               <div class="roster-block">
-                <span class="players-label">${showAll ? 'Active Lobby Players' : 'Friends In-Game Right Now'}</span>
-                <div class="players">${getPlayersText(count)}</div>
+                <span class="players-label mode-swap-target">${showAll ? 'Active Lobby Players' : 'Friends In-Game Right Now'}</span>
+                <div class="players mode-swap-target">${getPlayersText(game)}</div>
               </div>
 
               <div class="card-footer-cta">
@@ -486,20 +781,79 @@
 
       const total = activeGames.reduce((sum, g) => sum + (showAll ? g.all : g.friends), 0);
 
-      // Sync both Top Header & Vertical HUD
-      document.getElementById('onlineText').innerText = `${total} online`;
-      document.getElementById('hudOnlineCount').innerText = total;
+      const onlineTextEl = document.getElementById('onlineText');
+      onlineTextEl.dataset.num = total;
+      onlineTextEl.innerText = `${total} online`;
 
-      document.getElementById('optFriends').classList.toggle('active', !showAll);
-      document.getElementById('optAll').classList.toggle('active', showAll);
-      document.getElementById('hudOptFriends').classList.toggle('active', !showAll);
-      document.getElementById('hudOptAll').classList.toggle('active', showAll);
+      const hudOnlineEl = document.getElementById('hudOnlineCount');
+      hudOnlineEl.dataset.num = total;
+      hudOnlineEl.innerText = total;
 
+      syncToggleControls();
       initHorizontalCarousels();
 
       requestAnimationFrame(() => {
         updateHeaderSwap(window.scrollY);
         updateScroll3D();
+        syncToggleControls();
+      });
+    }
+
+    // Animated Mode Transition (Updates rosters, crowd clusters, and counters in-place)
+    function animateModeTransition() {
+      syncToggleControls();
+
+      const total = activeGames.reduce((sum, g) => sum + (showAll ? g.all : g.friends), 0);
+      animateCounter(document.getElementById('onlineText'), total, n => `${n} online`, 420);
+      animateCounter(document.getElementById('hudOnlineCount'), total, n => String(n), 420);
+
+      const cards = document.querySelectorAll('.vertical-stack .card');
+      cards.forEach((card, idx) => {
+        const game = activeGames[idx];
+        if (!game) return;
+
+        const count = showAll ? game.all : game.friends;
+        const crowdLabel = showAll ? 'ALL ONLINE' : 'FRIENDS';
+        const stagger = Math.min(idx * 35, 180);
+
+        // 1. Update crowd cluster figures & numbers
+        const crowdClusters = card.querySelector('.crowd-clusters');
+        if (crowdClusters) {
+          crowdClusters.setAttribute(
+            'aria-label',
+            showAll ? `${game.all} global players` : `${game.friends} active friends`
+          );
+        }
+
+        const crowdTagEl = card.querySelector('.crowd-tag');
+        animateTextSwap(crowdTagEl, crowdLabel, stagger);
+
+        const crowdNumEl = card.querySelector('.crowd-num');
+        if (crowdNumEl) {
+          crowdNumEl.classList.add('is-pulsing');
+          setTimeout(() => crowdNumEl.classList.remove('is-pulsing'), 240);
+          animateCounter(crowdNumEl, count, n => String(n).padStart(2, '0'), 420);
+        }
+
+        const crowdVisualEl = card.querySelector('.crowd-visual');
+        animateCrowdVisual(crowdVisualEl, count, stagger);
+
+        // 2. Update right-hand player roster & status labels
+        const slotStatusEl = card.querySelector('.slot-status');
+        animateTextSwap(slotStatusEl, showAll ? 'Global Servers' : 'Squad Feed', stagger);
+
+        const rightCountEl = card.querySelector('.count');
+        animateCounter(rightCountEl, count, n => `${n} online`, 420);
+
+        const playersLabelEl = card.querySelector('.players-label');
+        animateTextSwap(
+          playersLabelEl,
+          showAll ? 'Active Lobby Players' : 'Friends In-Game Right Now',
+          stagger
+        );
+
+        const playersEl = card.querySelector('.players');
+        animateTextSwap(playersEl, getPlayersText(game), stagger + 30);
       });
     }
 
@@ -581,7 +935,7 @@
 
     function toggleMode() {
       showAll = !showAll;
-      render();
+      animateModeTransition();
     }
 
     function openGame(gameId) {
@@ -595,6 +949,10 @@
         if (isEditing) exitEditMode();
       }
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncToggleControls);
+    }
 
     render();
   </script>
