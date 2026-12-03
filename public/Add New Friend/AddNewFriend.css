@@ -43,6 +43,10 @@ body {
 }
 
 .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding-bottom: 14px;
   border-bottom: 2.5px solid var(--ink);
 }
@@ -53,6 +57,19 @@ body {
   text-transform: uppercase;
   letter-spacing: -0.025em;
   line-height: 1.1;
+  margin: 0;
+}
+
+.panel-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--ink);
+  color: var(--ink-muted);
 }
 
 #searchBar {
@@ -62,6 +79,7 @@ body {
   color: var(--ink);
   border: 2.5px solid var(--ink);
   box-shadow: 4px 4px 0px var(--ink);
+  font-family: inherit;
   font-size: 16px;
   font-weight: 700;
   outline: none;
@@ -94,18 +112,38 @@ body {
 
 .request-feedback {
   display: none;
-  padding: 10px 14px;
+  padding: 12px 14px;
   background: var(--surface-alt);
   border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .request-feedback.visible {
-  display: block;
+  display: flex;
+}
+
+.feedback-profile-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  padding: 4px 8px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.feedback-profile-link:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* Secondary Navigation Cartridges */
