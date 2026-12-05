@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STIX | SETTINGS</title>
+  <link rel="stylesheet" href="../../main-style-new.css" />
+  <link rel="stylesheet" href="blockedUsers.css" />
+</head>
+
+<body>
+
+  <!-- Primary Top Header (Fades out on scroll) -->
+  <header id="topHeader">
+    <div class="left-controls">
+      <button onclick="window.location.href='../SettingsPage.html'">&larr; Back to Settings</button>
+      <div class="subpage-title-group">
+        <span class="plaza-badge">STIX</span>
+        <h1 id="title">Blocked Users</h1>
+      </div>
+    </div>
+
+    <div class="right-controls">
+      <div class="online-pill">
+        <span>HappyDragon22</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Left Vertical Navigation HUD (Fades in on scroll) -->
+  <aside class="vertical-hud vertical-hud-left" aria-label="Compact Navigation Bar">
+    <span class="plaza-badge hud-badge">STIX</span>
+
+    <div class="hud-divider"></div>
+
+    <button class="hud-action-btn" onclick="window.location.href='../SettingsPage.html'" title="Back to Settings">
+      &larr;<br>SETTINGS
+    </button>
+  </aside>
+
+  <main class="blocked-wrapper">
+    <section id="blockedUsersList">
+      <!-- RogueTurnip12 -->
+      <div class="user">
+        <div class="user-left">
+          <img src="../../Social Pages/icons/pfps/turnippfp.png" alt="RogueTurnip12 profile picture" class="PFP" />
+          <div class="user-info">
+            <p class="user-name">RogueTurnip12</p>
+            <span class="user-tag">Blocked</span>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <button type="button" class="blocked-user-btn" onclick="unblockUser(this)">Unblock</button>
+          <button type="button" class="report-user-btn" data-username="RogueTurnip12" onclick="openReportModal('RogueTurnip12')">Report User</button>
+        </div>
+      </div>
+
+      <!-- SwiftBadger42 -->
+      <div class="user">
+        <div class="user-left">
+          <img src="../../Social Pages/icons/pfps/badger.webp" alt="SwiftBadger42 profile picture" class="PFP" />
+          <div class="user-info">
+            <p class="user-name">SwiftBadger42</p>
+            <span class="user-tag">Blocked</span>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <button type="button" class="blocked-user-btn" onclick="unblockUser(this)">Unblock</button>
+          <button type="button" class="report-user-btn" data-username="SwiftBadger42" onclick="openReportModal('SwiftBadger42')">Report User</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blurred Backdrop -->
+  <div id="blurBackground" onclick="closePagePopups()"></div>
+
+  <!-- Report Modal -->
+  <section id="reportPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <h2 id="reportModalTitle">Report <span id="reportTargetName">User</span></h2>
+    <p>Please select why you are reporting them:</p>
+    <select id="reportOptions">
+      <option value="photo">Inappropriate / Offensive Photo</option>
+      <option value="name">Inappropriate / Offensive Name</option>
+      <option value="hate">Hate Speech</option>
+      <option value="other">Other</option>
+    </select>
+    <textarea placeholder="More Information (optional)" id="reportBox" rows="3"></textarea>
+    <div class="popup-actions">
+      <button type="button" id="reportCancel" onclick="closeAllPopups()">Cancel</button>
+      <button type="button" id="reportConfirm" class="danger-action-btn" onclick="submitReport()">Report</button>
+    </div>
+  </section>
+
+  <!-- Report Feedback Modal -->
+  <section id="reportFeedback" class="popup" role="dialog" aria-modal="true">
+    <h2>Report Successfully Sent</h2>
+    <p>Your report for <strong><span id="reportedConfirmName">this user</span></strong> has been submitted for review.</p>
+    <div class="popup-actions">
+      <button type="button" class="primary-action-btn" onclick="closeAllPopups()">Done</button>
+    </div>
+  </section>
+
+  <!-- Unblock Confirmation Modal -->
+  <section id="unblockPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="unblockTitle">
+    <h2 id="unblockTitle">Unblock User?</h2>
+    <p>Are you sure you want to unblock <strong><span id="unblockTargetName">this user</span></strong>?</p>
+    <div class="popup-actions">
+      <button type="button" onclick="cancelUnblock()">Cancel</button>
+      <button type="button" class="primary-action-btn" onclick="confirmUnblock()">OK</button>
+    </div>
+  </section>
+
+  <!-- Unblock Success Modal -->
+  <section id="unblockSuccess" class="popup" role="dialog" aria-modal="true" aria-labelledby="unblockSuccessTitle">
+    <h2 id="unblockSuccessTitle">User Successfully Unblocked</h2>
+    <p><strong><span id="unblockedConfirmName">This user</span></strong> successfully unblocked.</p>
+    <div class="popup-actions">
+      <button type="button" class="primary-action-btn" onclick="closeUnblockPopups()">Done</button>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../../home-page.html">Plaza</a>
+    <a href="../../Social Pages/Social-HomePage.html">Social</a>
+    <a href="../../Messages/MessagesPage.html">Messages</a>
+    <span><strong>Settings</strong></span>
+  </footer>
+
+  <script src="../../Social Pages/Recent Users/userProfiles.js"></script>
+  <script>
+    let selectedUser = null;
+    let selectedUserName = '';
+
+    function unblockUser(button) {
+      selectedUser = button.closest('.user');
+      selectedUserName = selectedUser.querySelector('.user-name').textContent;
+
+      document.getElementById('unblockTargetName').textContent = selectedUserName;
+      document.getElementById('unblockPopup').classList.add('show');
+      document.getElementById('blurBackground').classList.add('show');
+    }
+
+    function cancelUnblock() {
+      closeUnblockPopups();
+    }
+
+    function confirmUnblock() {
+      if (!selectedUser) return;
+
+      selectedUser.remove();
+      document.getElementById('unblockedConfirmName').textContent = selectedUserName;
+      document.getElementById('unblockPopup').classList.remove('show');
+      document.getElementById('unblockSuccess').classList.add('show');
+    }
+
+    function closeUnblockPopups() {
+      document.getElementById('unblockPopup').classList.remove('show');
+      document.getElementById('unblockSuccess').classList.remove('show');
+      document.getElementById('blurBackground').classList.remove('show');
+      selectedUser = null;
+      selectedUserName = '';
+    }
+
+    function closePagePopups() {
+      closeUnblockPopups();
+
+      if (typeof closeAllPopups === 'function') {
+        closeAllPopups();
+      }
+    }
+  </script>
+</body>
+</html>

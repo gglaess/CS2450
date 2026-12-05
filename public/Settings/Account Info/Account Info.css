@@ -1,0 +1,185 @@
+/* Account Info Page Styles */
+/* Inherits root variables, header, button, vertical HUDs, and footer dock from main-style-new.css */
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.settings-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-title-group h1 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Main Account Info Wrapper */
+.account-info-wrapper {
+  max-width: 560px;
+  width: 100%;
+  margin: 36px auto 0;
+  padding-bottom: calc(var(--dock-zone-height) + 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Account Name Cartridge */
+.account-info-card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-hard-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.account-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.account-info-header h2 {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.account-info-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--ink);
+  color: var(--ink-muted);
+}
+
+.account-name-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-name-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.account-name-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-name-value,
+.account-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--bg-canvas);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.account-name-value {
+  display: block;
+}
+
+.account-name-input {
+  display: none;
+  outline: none;
+}
+
+.account-name-input:focus {
+  background: var(--paper);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.account-info-card.editing .account-name-value {
+  display: none;
+}
+
+.account-info-card.editing .account-name-input {
+  display: block;
+}
+
+#changeNameButton,
+#changePasswordButton {
+  flex-shrink: 0;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px 0px var(--ink-muted);
+}
+
+#changeNameButton:hover,
+#changePasswordButton:hover {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+/* Responsive HUD Clearance */
+@media (max-width: 1280px) {
+  body.scrolled .account-info-wrapper {
+    padding-left: 118px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .account-info-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body.scrolled .account-info-wrapper {
+    padding-left: 102px;
+    padding-right: 16px;
+  }
+
+  .account-info-card {
+    padding: 20px;
+  }
+
+  .account-name-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #changeNameButton,
+  #changePasswordButton {
+    align-self: flex-start;
+  }
+
+  header {
+    width: calc(100% - 32px);
+  }
+}
